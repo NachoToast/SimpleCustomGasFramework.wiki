@@ -6,7 +6,7 @@ The gas being implemented in example code snippets and screenshots is knockout g
 
 # 1. Adding The Framework
 
-Obviously your mod is going to need to require this framework in order for the custom gas to work. So make sure you include it in the `<loadAfter` and `<modDependencies>` elements of your `About.xml`:
+Obviously your mod requires this framework in order for the custom gas to work. So be sure to include the packageId (`NachoToast.SCGF`) in the `<loadAfter` and `<modDependencies>` elements of your `About.xml`:
 
 ```xml
 <!-- About/About.xml -->
@@ -64,6 +64,8 @@ The def should contain a label and color at the very minimum. Other useful thing
 </Defs>
 ```
 
+A full list of the properties you can give your GasDef can be found on the [GasDef Properties wiki page](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef-Properties).
+
 You can test to make sure your custom gas has been found by the framework simply by launching RimWorld, the debug log should include a message indicating how many custom gasses it found:
 
 ![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/e9e74154-c09a-44ba-9161-9a759d10a51d)
@@ -75,7 +77,6 @@ You can also see how the gas looks and behaves by using the "Add gas..." debug a
 <img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/d9bdef42-1d46-4dcc-b802-19eb098fffd1" />
 <img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/91e0a1d9-e334-49a2-be49-df7d1d908e75" />
 </p>
-
 
 # 3. Utilizing the Gas
 
@@ -155,7 +156,7 @@ Some examples of such things are below:
 <img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/70ae621c-78ad-40b2-bd93-4bc4664bc29c" />
 </p>
 
-The `<modExtensions>` element is actually added to 2 defs here, the mortar shell in item form and the mortar shell in projectile form.
+The `<modExtensions>` element is actually added to 2 defs here, the mortar shell in item form and the mortar shell in projectile form, since both of them can produce gas.
 
 ```xml
 <!-- 1.4/Defs/ThingDefs_Items/Items_Resource_Shell.xml -->
