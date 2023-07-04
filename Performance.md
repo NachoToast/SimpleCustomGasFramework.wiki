@@ -2,7 +2,7 @@
 
 A valid concern is how this framework impacts the performance, does having lots of custom gasses reduce TPS/FPS?
 
-The short answer is **no**, until you start spawning in large amounts of custom gasses (we're talking **thousands** of tiles) the performace impact will be unnoticeable.
+The short answer is **no**, until you start spawning in large amounts of custom gasses (we're talking **thousands** of cells) the performace impact will be unnoticeable.
 
 Even when lots of custom gasses are loaded, they only have an impact when actually spawned in.
 
@@ -12,7 +12,7 @@ The performance impact of this mod becomes measurable when almost all 5625 cells
 
 ![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/97525571-4621-4daf-b68b-adb4ca7af6f6)
 
-> Remember this is assuming upwards of **5600** tiles filled in with every single gas type.
+> Remember this is assuming upwards of **5600** cells filled in with every single gas type.
 
 In practice this still results in full TPS and FPS, and to start seeing a more noticeable impact we have to look at bigger map sizes:
 
@@ -30,6 +30,6 @@ Here's the main table from it:
 
 ![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/dca58460-7489-46b0-8c1b-1f8af9c2f39e)
 
-> Filled = whether or not the gasses loaded were actually spawned in to every tile of the map. Pawns = number of waste rats on map.
+> Filled = whether or not the gasses loaded were actually spawned in to every cell of the map. Pawns = number of waste rats on map.
 
 The test gasses used are designed to be as computationally expensive as possible, you can see them [here](https://github.com/NachoToast/SimpleCustomGasFramework/tree/main/1.4/Source/Testing).
