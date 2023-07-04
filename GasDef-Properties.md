@@ -1,8 +1,48 @@
-A comprehensive documentation of all properties for a GasDef, these properties are located [here](https://github.com/NachoToast/SimpleCustomGasFramework/blob/4071bab209a79d263343a6faa8d3cd04df747fac/1.4/Source/Simple%20Custom%20Gas%20Framework/DefRelated) in the code.
+A comprehensive documentation of all possible properties for the `<Def Class="SCGF.GasDef">` element.
+
+Source: [GasDef.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/4071bab209a79d263343a6faa8d3cd04df747fac/1.4/Source/Simple%20Custom%20Gas%20Framework/DefRelated/GasDef.cs)
+
+# Full Example
+
+```xml
+<Def Class="SCGF.GasDef">
+    <defName>MyCustomGas</defName>
+    <label>Custom gas</label>
+    <color>(255, 0, 255)</color>
+    <!-- dissipate at a rate of 2 (quite slow) -->
+    <dissipationSpeed>2</dissipationSpeed>
+    <!-- don't move through vents and open doors -->
+    <canEqualizeThroughBuildings>false</canEqualizeThroughBuildings>
+    <!-- diffuse only when >= 89 "particles" on a cell -->
+    <diffusionThreshold>89<diffusionThreshold/>
+    <!-- give pawns in this gas toxic buildup -->
+    <isToxic>true</isToxic>
+    <!-- humanlike pawns are unaffected -->
+    <targetHumans>false</targetHumans>
+    <!-- animals are affected -->
+    <targetAnimals>true</targetAnimals>
+    <!-- mechanoids are unaffected -->
+    <targetMechs>false</targetMechs>
+    <addsHediffs>
+        <!-- see note -->
+    </addsHediffs>
+    <immunities>
+        <!-- see note -->
+    </immunities>
+    <diffusionLossModifier>1.0</diffusionLossModifier>
+    <diffusionGainModifier>1.0</diffusionGainModifier>
+    <!-- custom functionality for pawn checking and affecting -->
+    <workerClass>SomeNamespace.GasWorker</workerClass>
+</Def>
+```
+
+> Note: See the [GasDef_AddsHediff](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef_AddsHediff-Properties) and [GasDef_Immunities](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef_Immunities-Properties) wiki pages for more information on the `<addsHediffs>` and `<immunities>` elements respectively.
+
+***
 
 # Required Properties
 
-These properties **must** be defined in your gas def!
+These properties **must** be defined in your `<Def>` element!
 
 ### defName - string
 
@@ -10,18 +50,38 @@ Identifier for this gas, this must be unique.
 
 > Example
 > ```xml
-> <defName>KnockoutGas</defName>
+> <defName>MustardGas</defName>
 > ```
 
 ***
 
+### label - string
+
+Pretty self-explanatory, this is the name that will be displayed in-game for this gas.
+
+This is relevant in the debug actions menu, as well as the UI inspector (show below).
+
+![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/3f65a81b-7e07-4215-a37d-7106226afced)
+
+It will get capitalized automatically, so you don't need to worry about that.
+
+> Example
+> ```xml
+> <label>knockout gas</label>
+> ```
+
+***
+
+
 ### color - Color
 
-Colour of the smoke particles of this gas, you can use absolute RGB values (each number is from 0 - 255) or fractional ones (each number is from 0.0 to 1.0).
+Colour of the smoke particles of this gas.
+
+Can be absolute RGB values (each number is from 0 - 255), or fractional ones (each number is from 0.0 to 1.0).
 
 I recommend using this [RGB mixer](https://www.csfieldguide.org.nz/en/interactives/rgb-mixer/) tool to find the colour you want.
 
-The vanilla gasses have colour values of:
+For reference, the vanilla gasses colour values are:
 
 <table>
     <tr>
@@ -47,19 +107,21 @@ The vanilla gasses have colour values of:
 
 # Optional Properties
 
-These properties have default values.
+These don't need to be present in you `<Def>` element unless deviating from the default values.
 
-### workerClass - GasWorker
+### workerClass - [GasWorker](https://github.com/NachoToast/SimpleCustomGasFramework/blob/4071bab209a79d263343a6faa8d3cd04df747fac/1.4/Source/Simple%20Custom%20Gas%20Framework/DefRelated/GasWorker.cs)
 
 <table><tr><td>Default Value</td><td>SCGF.GasWorker</td></tr></table>
 
-The class that handles detection and effection logic for this gas. In other words, this class contains 2 methods, 1 for determining whether the gas should be applied to a pawn, and another for applying it to the pawn.
+Name of the class that handles logic for this gas. This class contains 2 methods, 1 for determining whether the gas should be applied to a pawn, and another for applying it to the pawn.
 
-You can create your own class that inherits from SCGF.GasWorker and use that instead, this is useful if you want to add custom logic to the gas.
+This is used for when you want to add custom logic to your gas beyond the standard checks done by the default one (which checks race, apparel, etc...).
+
+When extending, be sure to call the parent method if you want to keep the default behaviour.
 
 > Example
 > ```xml
-> <workerClass>SomeNamespace.GasWorker</workerClass>
+> <workerClass>SomeNamespace.CustomGasWorker</workerClass>
 > ```
 
 ***
@@ -121,6 +183,8 @@ All of the vanilla gasses can do this, and it doesn't make much sense to have it
 
 The minimum density a cell of this gas must have before trying to spread out (i.e. diffuse) to surrounding cells.
 
+Not that this is **not** a percentage, but rather the actual amount of this gas on a cell (ranges from 0 to 255 inclusive).
+
 This mainly impacts the speed at which this gas spreads out, since cells have to build up to this threshold before expanding.
 
 Tox Gas and Rot Stink use 17 (≈6.7%), however due to implementation differences a value of 51 (20%) is recommended for behaviour similar to that of vanilla gasses.
@@ -129,7 +193,7 @@ If you don't want the gas to diffuse (like Blind Smoke) you can set it to 256.
 
 > Example
 > ```xml
-> <diffusionThreshold>89<diffusionThreshold/>
+> <diffusionThreshold>105<diffusionThreshold/>
 > ```
 
 ***
@@ -138,7 +202,7 @@ If you don't want the gas to diffuse (like Blind Smoke) you can set it to 256.
 
 <table><tr><td>Default Value</td><td>false</td></tr></table>
 
-If true, this gas will behave like Tox Gas in terms of exposure, applying the 'toxic buildup' hediff the same way tox gas does.
+If true, this gas will apply the 'toxic buildup' hediff the same way Tox Gas does.
 
 Note that this will not apply the 'tox gas exposure' hediff.
 
@@ -153,7 +217,7 @@ Note that this will not apply the 'tox gas exposure' hediff.
 
 <table><tr><td>Default Value</td><td>true</td></tr></table>
 
-Whether or not humans are affected by this gas, this is done by checking `pawn.RaceProps.Humanlike`.
+Whether or not humanlike pawns are affected by this gas, this is done by checking `pawn.RaceProps.Humanlike`.
 
 > Example
 > ```xml
@@ -166,7 +230,7 @@ Whether or not humans are affected by this gas, this is done by checking `pawn.R
 
 <table><tr><td>Default Value</td><td>true</td></tr></table>
 
-Whether or not animals are affected by this gas, this is done by checking if `pawn.RaceProps.Animal`.
+Whether or not animals are affected by this gas, this is done by checking `pawn.RaceProps.Animal`.
 
 > Example
 > ```xml
@@ -188,39 +252,19 @@ Whether or not mechanoids (both hostile and friendly) are affected by this gas, 
 
 ***
 
-### addsHediffs - GasDef_AddsHediffs
+### addsHediffs - [GasDef_AddsHediffs](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef_AddsHediff-Properties)
 
 <table><tr><td>Default Value</td><td>null</td></tr></table>
 
 A list of elements, where each element contains information about a hediff this gas should add to affected pawns.
 
-> Example
-> ```xml
-> <addsHediffs>
->     <li>
->         <hediff>NachoToast_KnockoutGas</hediff>
->         <severityGasDensityFactor>0.05</severityGasDensityFactor>
->         <finalStageMultiplier>0.25</finalStageMultiplier>
->     </li>
-> </addsHediffs>
-> ```
-
 ***
 
-### immunities - GasDef_Immunities
+### immunities - [GasDef_Immunities](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef_Immunities-Properties)
 
 <table><tr><td>Default Value</td><td>null</td></tr></table>
 
-Sets of immunity definitions, pawns that match **any** of these will be immune to the effects of the gas.
-
-> Example
-```xml
-<immunities>
-    <apparel>
-        <li>Apparel_GasMask</li>
-    </apparel>
-</immunities>
-````
+Sets of immunity definitions, pawns that match **any** of these will be unaffected by this gas.
 
 ***
 
@@ -228,7 +272,7 @@ Sets of immunity definitions, pawns that match **any** of these will be immune t
 
 Changing these from their default values means you are now violating the laws of physics! :)
 
-These properties modify how many gas "particles" a cell loses/gains when a diffusion takes place, they only affect cells where diffusion happens, so a gas inside a small sealed room will not behave any different.
+These properties modify how many gas "particles" a cell loses/gains when diffusion takes place, they only affect cells where diffusion happens, so a gas inside a small sealed room will not behave differently.
 
 ### diffusionLossModifier - float
 
@@ -236,14 +280,13 @@ These properties modify how many gas "particles" a cell loses/gains when a diffu
 
 Modifies how much density a cell of gas loses when diffusing to neighbouring cells.
 
-If > 1.0: The gas will diffuse slower and dissipate faster in open areas, since it loses more "particles" per diffusion.
+If > 1.0: The gas will diffuse slower and dissipate faster in open areas, since it loses more particles per diffusion.
 
 If < 1.0: The gas will diffuse faster and dissipate slower in open areas, since it loses less particles per diffusion.
 
 If 0.0: The gas will diffuse faster and dissipate at the same rate as it would in an enclosed room, since it doesn't lose any particles per diffusion.
 
 If < 0.0: Diffusion now INCREASES the density of a gas.
-
 You have broken the laws of physics to such a degree where the gas not only never dissipates, but also expands to fill every. possible. space. You really shouldn't do this, but it is cool to watch.
 
 > Example
@@ -259,16 +302,18 @@ You have broken the laws of physics to such a degree where the gas not only neve
 
 Modifies how much density a cell of gas gains when being diffused into by neighbouring cells.
 
-If > 1.0: The gas will diffuse faster and dissipate slower in open areas, since it gains more "particles" per diffusion.
+If > 1.0: The gas will diffuse faster and dissipate slower in open areas, since it gains more particles per diffusion.
 
 If < 1.0: The gas will diffuse slower and dissipate faster in open areas, since it gains less particles per diffusion.
 
 If 0.0: The gas will not diffuse at all and will dissipate much faster in open areas, since it doesn't gain any particles per diffusion.
 
-If < 0.0: Same behaviour as if diffusionLossModifier was < 0.0, but not for the same reasons.
-Because you're now adding negative amounts, the density of the gas becomes negative, however gas density is stored as an unsigned 8 bit integer, so the negative value (in 2's complement) gets interpreted as a positive one.
-
-E.g. 0 - 127 = 129, because 00000000 + 10000001 (-127 in 2's complement) = 10000001 = 129 in unsigned binary.
+If < 0.0: Same behaviour as if `diffusionLossModifier` was < 0.0, but not for the same reasons.
+<details>
+<summary>So why does this happen?</summary>
+<p>Because you're now adding negative amounts of gas to the tile, the density of the gas becomes negative, however gas density is stored as an **unsigned** 8 bit integer, so the negative value gets interpreted as a positive one.<br />E.g. 0 - 127 = 129, because 00000000 + 10000001 (-127 in 2's complement) = 10000001 = 129 in unsigned binary.
+</p>
+</details>
 
 > Example
 > ```xml
