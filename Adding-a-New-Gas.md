@@ -1,4 +1,6 @@
-This page will guide you through adding your own custom gas to the game. This is done entirely in XML, the framework does all the behind-the-scenes stuff to find your custom gas and make it work.
+This page will guide you through adding your own custom gas to the game.
+
+You only need XML to do this, the framework does all the C# heavy lifting behind the scenes for you.
 
 The gas being implemented in example code snippets and screenshots is knockout gas, from my [knockout gas mod](https://github.com/NachoToast/RimWorldKnockoutGas).
 
