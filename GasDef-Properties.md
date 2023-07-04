@@ -13,6 +13,8 @@ Identifier for this gas, this must be unique.
 > <defName>KnockoutGas</defName>
 > ```
 
+***
+
 ### color - Color
 
 Colour of the smoke particles of this gas, you can use absolute RGB values (each number is from 0 - 255) or fractional ones (each number is from 0.0 to 1.0).
@@ -53,7 +55,14 @@ These properties have default values.
 
 The class that handles detection and effection logic for this gas. In other words, this class contains 2 methods, 1 for determining whether the gas should be applied to a pawn, and another for applying it to the pawn.
 
-You can create your own class that inherits from SCGF.GasWorker and use that instead, this is useful if you want to add custom logic to the gas. 
+You can create your own class that inherits from SCGF.GasWorker and use that instead, this is useful if you want to add custom logic to the gas.
+
+> Example
+> ```xml
+> <workerClass>SomeNamespace.GasWorker</workerClass>
+> ```
+
+***
 
 ### dissipationSpeed - int
 
@@ -89,6 +98,8 @@ Any value above 255 has the same effect as 255, since the maximum amount of a ga
 > <dissipationSpeed>2</dissipationSpeed>
 > ```
 
+***
+
 ### canEqualizeThroughBuildings - bool
 
 <table><tr><td>Default Value</td><td>true</td></tr></table>
@@ -101,6 +112,8 @@ All of the vanilla gasses can do this, and it doesn't make much sense to have it
 > ```xml
 > <canEqualizeThroughBuildings>false</canEqualizeThroughBuildings>
 > ```
+
+***
 
 ### diffusionThreshold - int
 
@@ -119,6 +132,8 @@ If you don't want the gas to diffuse (like Blind Smoke) you can set it to 256.
 > <diffusionThreshold>89<diffusionThreshold/>
 > ```
 
+***
+
 ### isToxic - bool
 
 <table><tr><td>Default Value</td><td>false</td></tr></table>
@@ -132,6 +147,8 @@ Note that this will not apply the 'tox gas exposure' hediff.
 > <isToxic>true</isToxic>
 > ```
 
+***
+
 ### targetHumans - bool
 
 <table><tr><td>Default Value</td><td>true</td></tr></table>
@@ -142,6 +159,8 @@ Whether or not humans are affected by this gas, this is done by checking `pawn.R
 > ```xml
 > <targetHumans>false</targetHumans>
 > ```
+
+***
 
 ### targetAnimals - bool
 
@@ -154,6 +173,8 @@ Whether or not animals are affected by this gas, this is done by checking if `pa
 > <targetAnimals>false</targetAnimals>
 > ```
 
+***
+
 ### targetMechs - bool
 
 <table><tr><td>Default Value</td><td>false</td></tr></table>
@@ -164,6 +185,8 @@ Whether or not mechanoids (both hostile and friendly) are affected by this gas, 
 > ```xml
 > <targetMechs>true</targetMechs>
 > ```
+
+***
 
 ### addsHediffs - GasDef_AddsHediffs
 
@@ -181,6 +204,8 @@ A list of elements, where each element contains information about a hediff this 
 >     </li>
 > </addsHediffs>
 > ```
+
+***
 
 ### immunities - GasDef_Immunities
 
@@ -225,6 +250,8 @@ You have broken the laws of physics to such a degree where the gas not only neve
 > ```xml
 > <diffusionLossModifier>12.4</diffusionLossModifier>
 > ```
+
+***
 
 ### diffusionGainModifier - float
 
