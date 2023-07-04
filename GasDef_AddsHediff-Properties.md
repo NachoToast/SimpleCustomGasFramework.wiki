@@ -48,7 +48,7 @@ Identifier of the hediff to be applied.
 
 # Optional Properties
 
-These properties have default values, so don't need to be present in your `<li>` elements unless deviating from said defaults.
+These don't need to be present in your `<li>` elements unless deviating from the default values.
 
 ### severityGasDensityFactor - float
 
@@ -67,7 +67,7 @@ For example, if this value is 0.05, and the gas density is 0.5, the hediff will 
 
 ### exposureStatFactor - StatDef
 
-<table><tr><td>Default Value</td><td>null</td></tr></table>
+<table><tr><td>Default Value</td><td>None</td></tr></table>
 
 The severity increase calculated by the `<severityGasDensityFactor>` will also be multiplied by the value of this stat on the pawn.
 
