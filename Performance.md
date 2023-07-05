@@ -1,10 +1,10 @@
 # Performance
 
-A valid concern is how this framework impacts the performance, does having lots of custom gasses reduce TPS/FPS?
+A valid concern is how this framework impacts the performance, does having lots of custom gases reduce TPS/FPS?
 
-The short answer is **no**, until you start spawning in large amounts of custom gasses (we're talking **thousands** of cells) the performace impact will be unnoticeable.
+The short answer is **no**, until you start spawning in large amounts of custom gases (we're talking **thousands** of cells) the performace impact will be unnoticeable.
 
-Even when lots of custom gasses are loaded, they only have an impact when actually spawned in.
+Even when lots of custom gases are loaded, they only have an impact when actually spawned in.
 
 ## The Long Answer
 
@@ -20,7 +20,7 @@ In practice this still results in full TPS and FPS, and to start seeing a more n
 
 > Same patterns as with the 75x75 graph, but notice the increased y-axis values.
 
-Where vanilla would be reduced to 27FPS and 648TPS in such a scenario, the framework results in 20FPS and 350TPS (1 custom gas), or 19FPS and 78TPS (10 custom gasses).
+Where vanilla would be reduced to 27FPS and 648TPS in such a scenario, the framework results in 20FPS and 350TPS (1 custom gas), or 19FPS and 78TPS (10 custom gases).
 
 ## Data
 
@@ -30,6 +30,6 @@ Here's the main table from it:
 
 ![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/dca58460-7489-46b0-8c1b-1f8af9c2f39e)
 
-> Filled = whether or not the gasses loaded were actually spawned in to every cell of the map. Pawns = number of waste rats on map.
+> Filled = whether or not the gases loaded were actually spawned in to every cell of the map. Pawns = number of waste rats on map.
 
-The test gasses used are designed to be as computationally expensive as possible, you can see them [here](https://github.com/NachoToast/SimpleCustomGasFramework/tree/main/1.4/Source/Testing).
+The test gases used are designed to be as computationally expensive as possible, you can see them [here](https://github.com/NachoToast/SimpleCustomGasFramework/tree/main/1.4/Source/Testing).
