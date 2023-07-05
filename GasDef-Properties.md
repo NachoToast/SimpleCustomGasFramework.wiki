@@ -81,7 +81,7 @@ Can be absolute RGB values (each number is from 0 - 255), or fractional ones (ea
 
 I recommend using this [RGB mixer](https://www.csfieldguide.org.nz/en/interactives/rgb-mixer/) tool to find the colour you want.
 
-For reference, the vanilla gasses colour values are:
+For reference, the vanilla gases colour values are:
 
 <table>
     <tr>
@@ -132,7 +132,7 @@ When extending, be sure to call the parent method if you want to keep the defaul
 
 How quickly this gas fades away (NOT spreads out).
 
-The vanilla gasses have dissipation speeds of:
+The vanilla gases have dissipation speeds of:
 
 <table>
     <tr>
@@ -168,7 +168,7 @@ Any value above 255 has the same effect as 255, since the maximum amount of a ga
 
 Whether this gas can travel through gas-permeable buildings, such as vents and open doors.
 
-All of the vanilla gasses can do this, and it doesn't make much sense to have it as false, but the option is here if you so desire.
+All of the vanilla gases can do this, and it doesn't make much sense to have it as false, but the option is here if you so desire.
 
 > Example
 > ```xml
@@ -187,7 +187,7 @@ Not that this is **not** a percentage, but rather the actual amount of this gas 
 
 This mainly impacts the speed at which this gas spreads out, since cells have to build up to this threshold before expanding.
 
-Tox Gas and Rot Stink use 17 (≈6.7%), however due to implementation differences a value of 51 (20%) is recommended for behaviour similar to that of vanilla gasses.
+Tox Gas and Rot Stink use 17 (≈6.7%), however due to implementation differences a value of 51 (20%) is recommended for behaviour similar to that of vanilla gases.
 
 If you don't want the gas to diffuse (like Blind Smoke) you can set it to 256.
 
