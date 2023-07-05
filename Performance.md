@@ -10,13 +10,13 @@ Even when lots of custom gases are loaded, they only have an impact when actuall
 
 The performance impact of this mod becomes measurable when almost all 5625 cells of a 75x75 map are filled in with every gas possible:
 
-![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/97525571-4621-4daf-b68b-adb4ca7af6f6)
+![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/f3d2efe0-64cb-46ee-a2fb-6924e796298c)
 
 > Remember this is assuming upwards of **5600** cells filled in with every single gas type.
 
-In practice this still results in full TPS and FPS, and to start seeing a more noticeable impact we have to look at bigger map sizes:
+In practice this still results in full TPS and FPS, and to start seeing a more noticeable impact we have to look at bigger map sizes, upwards of 390,000 cells:
 
-![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/4ca62f73-7b86-4e1e-945c-25f34a13a183)
+![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/7e63abfc-3333-4d37-92b1-aa2255ecb602)
 
 > Same patterns as with the 75x75 graph, but notice the increased y-axis values.
 
@@ -28,7 +28,7 @@ All of this data comes from testing using the amazing [Dubs Performance Analyzer
 
 Here's the main table from it:
 
-![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/dca58460-7489-46b0-8c1b-1f8af9c2f39e)
+![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/586a885f-c916-41cb-9c45-430f23dce7a0)
 
 > Filled = whether or not the gases loaded were actually spawned in to every cell of the map. Pawns = number of waste rats on map.
 
