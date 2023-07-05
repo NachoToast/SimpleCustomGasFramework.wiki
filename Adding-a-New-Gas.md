@@ -50,8 +50,6 @@ The def should contain a label and color at the very minimum. Other useful thing
         <addsHediffs>
             <li>
                 <hediff>NachoToast_KnockoutGas</hediff>
-                <severityGasDensityFactor>0.05</severityGasDensityFactor>
-                <finalStageMultiplier>0.25</finalStageMultiplier>
             </li>
         </addsHediffs>
         <immunities>
@@ -106,16 +104,19 @@ Some examples of such things are below:
 </p>
 
 ```xml
-<!-- 1.4/Defs/ThingDefs_Buildings/Buildings_Security.xml -->
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
     <!-- IED knockout gas trap -->
 
+    <!-- based on TrapIED_Smoke -->
     <ThingDef ParentName="TrapIEDBase">
         <defName>NachoToast_TrapIED_KnockoutGas</defName>
         <label>IED Knockout gas trap</label>
         <description>A pair of knockout gas shells connected to a trigger which detonates on touch or bullet impact. Since it is hidden in the surrounding terrain, it cannot be placed adjacent to other traps. Animals can sense these when calm.</description>
+        <descriptionHyperlinks>
+            <HediffDef>NachoToast_KnockoutGas</HediffDef>
+        </descriptionHyperlinks>
         <graphicData>
             <texPath>Things/Building/Security/IEDKnockoutGas</texPath>
         </graphicData>
@@ -123,7 +124,6 @@ Some examples of such things are below:
         <costList>
             <NachoToast_Shell_KnockoutGas>2</NachoToast_Shell_KnockoutGas>
         </costList>
-        <designationHotKey>Misc12</designationHotKey>
         <comps>
             <li Class="CompProperties_Explosive">
                 <explosiveRadius>8.6</explosiveRadius>
@@ -165,16 +165,19 @@ Some examples of such things are below:
 The `<modExtensions>` element is actually added to 2 defs here, the mortar shell in item form and the mortar shell in projectile form, since both of them can produce gas.
 
 ```xml
-<!-- 1.4/Defs/ThingDefs_Items/Items_Resource_Shell.xml -->
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
     <!-- knockout gas shell -->
 
+    <!-- based on Shell_Smoke -->
     <ThingDef ParentName="MakeableShellBase">
         <defName>NachoToast_Shell_KnockoutGas</defName>
         <label>knockout gas shell</label>
-        <description>A shell that releases a cloud of knockout gas when detonated, causing biological lifeforms in its area of effect to slowly become unconscious. Can be fired from mortars or installed as a trap. Explodes when damaged.</description>
+        <description>A shell that releases a cloud of knockout gas when detonated. Can be fired from mortars or installed as a trap. Explodes when damaged.</description>
+        <descriptionHyperlinks>
+            <HediffDef>NachoToast_KnockoutGas</HediffDef>
+        </descriptionHyperlinks>
         <possessionCount>2</possessionCount>
         <graphicData>
             <texPath>Things/Item/Resource/Shell/Shell_KnockoutGas</texPath>
@@ -205,7 +208,7 @@ The `<modExtensions>` element is actually added to 2 defs here, the mortar shell
                 <li>Mortars</li>
                 <li>GasOperation</li>
             </researchPrerequisites>
-            <displayPriority>121</displayPriority>
+            <displayPriority>130</displayPriority>
         </recipeMaker>
         <modExtensions>
             <li Class="SCGF.CustomGasExtension">
@@ -214,11 +217,12 @@ The `<modExtensions>` element is actually added to 2 defs here, the mortar shell
         </modExtensions>
     </ThingDef>
 
+    <!-- based on Bullet_Shell_Smoke -->
     <ThingDef ParentName="BaseBullet">
         <defName>NachoToast_Bullet_Shell_KnockoutGas</defName>
         <label>knockout gas shell</label>
         <graphicData>
-            <texPath>Things/Projectile/ShellSmoke</texPath>
+            <texPath>Things/Projectile/ShellKnockoutGas</texPath>
             <graphicClass>Graphic_Single</graphicClass>
             <shaderType>TransparentPostLight</shaderType>
         </graphicData>
@@ -252,17 +256,22 @@ The `<modExtensions>` element is actually added to 2 defs here, the mortar shell
 <img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/83b6b2f2-c5c6-46c1-aa6c-35f6bd78ad27" />
 </p>
 
+This is also where you would put grenades.
+
 ```xml
-<!-- 1.4/Defs/ThingDefs_Misc/Weapons/RangedIndustrial.xml -->
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
     <!-- knockout gas launcher -->
 
+    <!-- based on Gun_SmokeLauncher -->
     <ThingDef ParentName="BaseHumanMakeableGun">
         <defName>NachoToast_Gun_KnockoutGasLauncher</defName>
         <label>knockout gas launcher</label>
-        <description>A wide-barreled knockout gas shell launcher. The shell will upon impact release a cloud of knockout gas, causing biological lifeforms in its area of effect to slowly become unconscious.</description>
+        <description>A wide-barreled knockout gas shell launcher. The shell will upon impact release a cloud of knockout gas.</description>
+        <descriptionHyperlinks>
+            <HediffDef>NachoToast_KnockoutGas</HediffDef>
+        </descriptionHyperlinks>
         <graphicData>
             <texPath>Things/Item/Equipment/WeaponRanged/KnockoutGasLauncher</texPath>
             <graphicClass>Graphic_Single</graphicClass>
@@ -280,6 +289,7 @@ The `<modExtensions>` element is actually added to 2 defs here, the mortar shell
         <costList>
             <Steel>75</Steel>
             <ComponentIndustrial>4</ComponentIndustrial>
+            <MedicineHerbal>20</MedicineHerbal>
         </costList>
         <weaponTags Inherit="False">
             <li>GrenadeSmoke</li>
@@ -288,6 +298,7 @@ The `<modExtensions>` element is actually added to 2 defs here, the mortar shell
             <skillRequirements>
                 <Crafting>4</Crafting>
             </skillRequirements>
+            <researchPrerequisite>GasOperation</researchPrerequisite>
             <displayPriority>471</displayPriority>
         </recipeMaker>
         <verbs>
@@ -328,6 +339,7 @@ The `<modExtensions>` element is actually added to 2 defs here, the mortar shell
         </tools>
     </ThingDef>
 
+    <!-- based on Bullet_SmokeLauncher -->
     <ThingDef ParentName="BaseBullet">
         <defName>NachoToast_Bullet_KnockoutGasLauncher</defName>
         <label>knockout gas launcher shell</label>
@@ -362,5 +374,4 @@ The `<modExtensions>` element is actually added to 2 defs here, the mortar shell
 # Done
 
 That's it, your gas should now work!
-
 
