@@ -64,7 +64,7 @@ The def should contain a label and color at the very minimum. Other useful thing
 
 A full list of the properties you can give your GasDef can be found on the [GasDef Properties](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef-Properties) wiki page. I recommended that you have at least a brief look at it.
 
-You can test to make sure your custom gas has been found by the framework simply by launching RimWorld, the debug log should include a message indicating how many custom gasses it found:
+You can test to make sure your custom gas has been found by the framework simply by launching RimWorld, the debug log should include a message indicating how many custom gases it found:
 
 ![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/e9e74154-c09a-44ba-9161-9a759d10a51d)
 
