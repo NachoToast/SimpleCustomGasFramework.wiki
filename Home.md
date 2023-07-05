@@ -6,6 +6,8 @@ The simple custom gas framework is a RimWorld mod that modifies the vanilla gas 
 
 Gases added using this framework behave almost identically to the vanilla gases, with behaviour such as diffusion, dissipation, and even going through vents with minimal performance impact.
 
+You can easily configure gasses to apply hediffs to pawns, and include apparels, genes, traits, and other things that are immune to a gas.
+
 See the [Adding a New Gas](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/Adding-a-New-Gas) wiki page to get started adding a custom gas!
 
 # FAQ
@@ -18,3 +20,6 @@ How much does this impact performance?
 
 > Minimally, see the [Performance](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/Performance) wiki page for more details.
 
+Why does this require the Biotech DLC?
+
+> RimWorld's `GasUtility.PawnGasEffectsTick()` method, which handles gas applying hediffs logic, only runs when Biotech is active.
