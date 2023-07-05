@@ -90,6 +90,12 @@ Now that your gas exists, it's time to do something with it! In order for your g
 </modExtensions>
 ```
 
+You also need to use 'Unused' as the 'postExplosionGasType' when applicable:
+
+```xml
+<postExplosionGasType>Unused</postExplosionGasType>
+```
+
 Some examples of such things are below:
 
 ## 1. IED Trap
