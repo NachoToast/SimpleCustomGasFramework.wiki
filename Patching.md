@@ -1,4 +1,4 @@
-You can leverage XML patches to define how other modded things interact with gasses.
+You can leverage XML patches to define how other modded things interact with gases.
 
 For example, the following file makes the hazmat mask from [Vanilla Armour Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1814988282) nullify the effects of knockout gas, as well as add it to the hyperlinks of the hediff description:
 
