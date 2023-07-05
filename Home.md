@@ -12,7 +12,7 @@ See the [Adding a New Gas](https://github.com/NachoToast/SimpleCustomGasFramewor
 
 Can this be added/removed from existing saves?
 
-> Yes, this mod can be added and removed from existing saves without any issues. Do be sure the mods that use this framework can as well though!
+> Yes, this mod can be added and removed from existing saves without any major issues. See the [Saving](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/Saving) wiki page for more details.
 
 How much does this impact performance?
 
