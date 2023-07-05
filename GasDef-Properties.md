@@ -254,7 +254,7 @@ Whether or not mechanoids (both hostile and friendly) are affected by this gas, 
 
 ### addsHediffs - [GasDef_AddsHediffs](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef_AddsHediff-Properties)
 
-<table><tr><td>Default Value</td><td>null</td></tr></table>
+<table><tr><td>Default Value</td><td>None</td></tr></table>
 
 A list of elements, where each element contains information about a hediff this gas should add to affected pawns.
 
@@ -262,7 +262,7 @@ A list of elements, where each element contains information about a hediff this 
 
 ### immunities - [GasDef_Immunities](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef_Immunities-Properties)
 
-<table><tr><td>Default Value</td><td>null</td></tr></table>
+<table><tr><td>Default Value</td><td>None</td></tr></table>
 
 Sets of immunity definitions, pawns that match **any** of these will be unaffected by this gas.
 
