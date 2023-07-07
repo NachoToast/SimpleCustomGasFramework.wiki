@@ -26,6 +26,7 @@ Obviously your mod requires this framework in order for the custom gas to work. 
         <li>
             <packageId>NachoToast.SCGF</packageId>
             <displayName>Simple Custom Gas Framework</displayName>
+            <steamWorkshopUrl>steam://url/CommunityFilePage/2999444522</steamWorkshopUrl>
             <downloadUrl>https://github.com/NachoToast/SimpleCustomGasFramework/releases/latest</downloadUrl>
         </li>
     </modDependencies>
