@@ -1,6 +1,6 @@
 Welcome to the Simple Custom Gas Framework wiki!
 
-![image](https://raw.githubusercontent.com/NachoToast/SimpleCustomGasFramework/main/About/preview.png)
+![image](https://raw.githubusercontent.com/NachoToast/SimpleCustomGasFramework/main/About/Preview.png)
 
 The simple custom gas framework is a RimWorld mod that modifies the vanilla gas grid and provides a framework for adding custom gases to the game using only XML. You can find it [here](https://steamcommunity.com/sharedfiles/filedetails/?id=2999444522) on the Steam workshop.
 
