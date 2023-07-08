@@ -1,6 +1,6 @@
 A comprehensive documentation of all possible properties for the `<Def Class="SCGF.GasDef">` element.
 
-Source: [GasDef.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/4071bab209a79d263343a6faa8d3cd04df747fac/1.4/Source/Simple%20Custom%20Gas%20Framework/DefRelated/GasDef.cs)
+Source: [GasDef.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/e23685afb39e357d198249c07f86bc4f98f16cd2/Source/SCGF1.4/DefRelated/GasDef.cs)
 
 # Full Example
 
@@ -265,6 +265,26 @@ A list of elements, where each element contains information about a hediff this 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
 Sets of immunity definitions, pawns that match **any** of these will be unaffected by this gas.
+
+***
+
+### realGasType - GasType
+
+<table><tr><td>Default Value</td><td>None</td></tr></table>
+
+If this property is present, this gas wont be loaded as a valid custom gas by the framework. This is used so modders can reference the [vanilla gas defs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/c18d3938ba8a304e2484787bda40b9b93f06bed0/1.4/Defs/GasDefs/VanillaGases.xml) as "custom" gases in their code using [GasDefOf.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/e23685afb39e357d198249c07f86bc4f98f16cd2/Source/SCGF1.4/DefRelated/GasDefOf.cs).
+
+If this property is present, no other properties besides `<defName>` are required.
+
+> Example
+> ```xml
+> <Def Class="SCGF.GasDef">
+>     <defName>BlindSmoke</defName>
+>     <realGasType>BlindSmoke</realGasType>
+> </Def>
+> ```
+
+> _Added in [v1.0.1](https://github.com/NachoToast/SimpleCustomGasFramework/releases/tag/v1.0.1)_
 
 ***
 
