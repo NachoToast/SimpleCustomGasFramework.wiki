@@ -89,6 +89,8 @@ Now that your gas exists, it's time to do something with it! In order for your g
 </modExtensions>
 ```
 
+As of version 1.0.1, you can use the vanilla gas names here as well.
+
 You also need to use 'Unused' as the 'postExplosionGasType' when applicable:
 
 ```xml
