@@ -54,7 +54,7 @@ Identifier of the hediff to be applied.
 
 These don't need to be present in your `<li>` elements unless deviating from the default values.
 
-### partsToAffect - List<BodyPartDef>
+### partsToAffect - List\<BodyPartDef\>
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
