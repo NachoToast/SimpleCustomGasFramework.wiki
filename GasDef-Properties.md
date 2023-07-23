@@ -1,6 +1,6 @@
 A comprehensive documentation of all possible properties for the `<Def Class="SCGF.GasDef">` element.
 
-Source: [GasDef.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/e23685afb39e357d198249c07f86bc4f98f16cd2/Source/SCGF1.4/DefRelated/GasDef.cs)
+Source: [GasDef.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/de6138612298c69cd7997435f9fb9bcf0ea251f8/Source/SCGF1.4/DefRelated/GasDef.cs)
 
 # Full Example
 
@@ -23,6 +23,8 @@ Source: [GasDef.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/
     <targetAnimals>true</targetAnimals>
     <!-- mechanoids are unaffected -->
     <targetMechs>false</targetMechs>
+    <!-- insects are affected -->
+    <targetInsects>true</targetInsects>
     <addsHediffs>
         <!-- see note -->
     </addsHediffs>
@@ -248,6 +250,19 @@ Whether or not mechanoids (both hostile and friendly) are affected by this gas, 
 > Example
 > ```xml
 > <targetMechs>true</targetMechs>
+> ```
+
+***
+
+### targetInsects - bool
+
+<table><tr><td>Default Value</td><td>true</td></tr></table>
+
+Whether or not insects are affected by this gas, this is done by checking `pawn.RaceProps.Insect`.
+
+> Example
+> ```xml
+> <targetInsects>false</targetInsects>
 > ```
 
 ***
