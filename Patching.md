@@ -4,7 +4,7 @@ For example, the following file makes the hazmat mask from [Vanilla Armour Expan
 
 ```xml
 <!-- 1.4/Patches/VanillaArmourExpanded.xml -->
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <Patch>
 
     <Operation Class="PatchOperationFindMod">
@@ -33,3 +33,5 @@ For example, the following file makes the hazmat mask from [Vanilla Armour Expan
 
 </Patch>
 ```
+
+You shouldn't really need to do fine-tuned patching like this for modded apparels, as the [predefined apparel immunity sets](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/Immunity-Presets) provided by this framework should hopefully cover them.
