@@ -69,6 +69,7 @@ If omitted, the hediff will be applied to the whole body.
 >     <li>Lung</li>
 > </partsToAffect>
 > ```
+> _Added in [v1.1.0](https://github.com/NachoToast/SimpleCustomGasFramework/releases/tag/v1.1.0)_
 
 ***
 
