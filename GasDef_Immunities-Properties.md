@@ -135,7 +135,7 @@ A list of predefined ThingDef lists that act the same as `<apparel>`, 1 item fro
 
 ***
 
-## apparelSets - List\<ThingDef\>
+## apparelSets - List\<List\<ThingDef\>\>
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
@@ -144,9 +144,11 @@ A list of ThingDef lists that act the same as `<apparel>`, if a pawn is wearing 
 > Example
 > ```xml
 > <apparelSets>
->    <li>Apparel_FlakPants</li>
->    <li>Apparel_FlakJacket</li>
->    <li>Apparel_FlakVest</li>
+>    <li>
+>        <li>Apparel_FlakPants</li>
+>        <li>Apparel_FlakJacket</li>
+>        <li>Apparel_FlakVest</li>
+>    </li>
 > </apparelSets>
 > ```
 > _Added in [v1.1.0](https://github.com/NachoToast/SimpleCustomGasFramework/releases/tag/v1.1.0)_
