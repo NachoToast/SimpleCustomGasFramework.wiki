@@ -1,6 +1,6 @@
 A comprehensive documentation of all possible properties for the `<addsHediffs>` element.
 
-Source: [GasDef_AddsHediffs.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/e23685afb39e357d198249c07f86bc4f98f16cd2/Source/SCGF1.4/DefRelated/GasDef_AddsHediff.cs)
+Source: [GasDef_AddsHediffs.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/f4c093b7fea49553f291d85b58a7f109c051df72/Source/SCGF1.4/DefRelated/GasDef_AddsHediff.cs)
 
 # Full Example
 
@@ -8,7 +8,11 @@ Source: [GasDef_AddsHediffs.cs](https://github.com/NachoToast/SimpleCustomGasFra
 <addsHediffs>
     <li>
         <!-- give the anesthetic hediff to pawns inside this gas -->
-        <hediffDef>Anesthetic</hediffDef>
+        <hediff>Anesthetic</hediff>
+        <!-- ...in their eyes -->
+        <partsToAffect>
+            <li>Eye</li>
+        </partsToAffect>
         <!-- ...with 5% severity every second at maximum density -->
         <severityGasDensityFactor>0.05</severityGasDensityFactor>
         <!-- ...but adjust that 5% based on their toxic resistance stat -->
@@ -49,6 +53,24 @@ Identifier of the hediff to be applied.
 # Optional Properties
 
 These don't need to be present in your `<li>` elements unless deviating from the default values.
+
+### partsToAffect - List<BodyPartDef>
+
+<table><tr><td>Default Value</td><td>None</td></tr></table>
+
+A list of body parts this hediff will be applied to, if you specify multiple it will [randomly choose one based on their coverage](https://github.com/NachoToast/SimpleCustomGasFramework/blob/f4c093b7fea49553f291d85b58a7f109c051df72/Source/SCGF1.4/DefRelated/GasDef_AddsHediff.cs#L57-L62).
+
+If omitted, the hediff will be applied to the whole body.
+
+> Example
+> ```xml
+> <partsToAffect>
+>     <li>Brain</li>
+>     <li>Lung</li>
+> </partsToAffect>
+> ```
+
+***
 
 ### severityGasDensityFactor - float
 
