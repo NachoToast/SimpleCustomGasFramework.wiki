@@ -82,6 +82,8 @@ Will mark a pawn immune if they satisfy **any** of the following criteria:
 - Wearing a gas mask, or other form of apparel that is classified as a thick face covering.
 - Are wearing flak pants, a flack jacket, **and** a flak vest.
 
+***
+
 ## pawnKinds - PawnKindDef
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
