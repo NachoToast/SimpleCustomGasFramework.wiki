@@ -14,6 +14,18 @@ Source: [GasDef_Immunities.cs](https://github.com/NachoToast/SimpleCustomGasFram
         <!-- people wearing cowboy hats are somehow immune -->
         <li>Apparel_CowboyHat</li>
     </apparel>
+    <apparelPresets>
+        <!-- pawns wearing apparel like gas masks are immune -->
+        <li>FaceCoveringThick</li>
+    </apparelPresets>
+    <apparelSets>
+        <li>
+            <!-- people wearing full flak are also immune -->
+            <li>Apparel_FlakPants</li>
+            <li>Apparel_FlakJacket</li>
+            <li>Apparel_FlakVest</li>
+        </li>
+    </apparelSets>
     <hediffs>
         <!-- pawns with bionic arms or cirrhosis are immune -->
         <li>BionicArm</li>
@@ -27,6 +39,9 @@ Source: [GasDef_Immunities.cs](https://github.com/NachoToast/SimpleCustomGasFram
         <!-- pawns with the bloodlust trait are immune -->
         <li>Bloodlust</li>
     </traits>
+    <lifestages>
+        <li>HumanlikeTeenager</li>
+    </lifestages>
 </immunities>
 ```
 
@@ -40,15 +55,38 @@ _There are no required properties for this element._
 
 # Optional Properties
 
-These don't need to be present in you `<immunities>` element unless deviating from the default values (which are all `None`).
+These don't need to be present in your `<immunities>` element unless deviating from the default values (which are all `None`).
 
-These properties, as well as their items within, are all "OR" chained, meaning a pawn is considered immune if **any** of the cases match.
+These properties are all "OR" chained, meaning a pawn is considered immune if **any** of the cases match. For example, the following `<immunities>` element:
 
-If you wish immunity to require combinations of certain things (e.g. a hazmat suit AND a gas mask), you will need to delve into C# and write your own [gas worker class](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef-Properties#workerclass---gasworker).
+```xml
+<immunities>
+    <apparel>
+        <li>Apparel_BowlerHat</li>
+    </apparel>
+    <apparelPresets>
+        <li>FaceCoveringThick</li>
+    </apparelPresets>
+    <apparelSets>
+        <li>
+            <li>Apparel_FlakPants</li>
+            <li>Apparel_FlakJacket</li>
+            <li>Apparel_FlakVest</li>
+        </li>
+    </apparelSets>
+</immunities>
+```
+
+Will mark a pawn immune if they satisfy **any** of the following criteria:
+- Wearing a bowler hat.
+- Wearing a gas mask, or other form of apparel that is classified as a thick face covering.
+- Are wearing flak pants, a flack jacket, **and** a flak vest.
 
 ## pawnKinds - PawnKindDef
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
+
+**Not Recommended** - Pawn kinds change when a pawn is enslaved or recruited, so it's not recommended to use this property.
 
 A list of pawn kinds that are immune to the gas. Do note some races have multiple PawnKindDefs.
 
@@ -60,14 +98,15 @@ For example Sanguophages have `Sanguophage`, `Sanguophage_Player`, and `Sanguoph
 >     <li>Tribal_Archer_Fire</li>
 >     <li>Mechanitor</li>
 > </pawnKinds>
+> ```
 
 ***
 
-## apparel - ThingDef
+## apparel - List\<ThingDef\>
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
-A list of apparel ThingDefs that will render their wearers immune.
+A list of apparel ThingDefs that will render their wearers immune (only 1 item required for immunity, not all).
 
 > Example
 > ```xml
@@ -75,10 +114,46 @@ A list of apparel ThingDefs that will render their wearers immune.
 >     <li>Apparel_CowboyHat</li>
 >     <li>Apparel_TribalHeaddress</li>
 > </apparel>
+> ```
 
 ***
 
-## hediffs - HediffDef
+## apparelPresets - List\<[ImmunityPreset](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/Immunity-Presets)\>
+
+<table><tr><td>Default Value</td><td>None</td></tr></table>
+
+A list of predefined ThingDef lists that act the same as `<apparel>`, 1 item from **every** set is required for immunity, not just 1.
+
+> Example
+> ```xml
+> <apparelPresets>
+>     <li>FullBodyCoveringThin</li>
+>     <li>FaceCoveringThick</li>
+> </apparelPresets>
+> ```
+> _Added in [v1.1.0](https://github.com/NachoToast/SimpleCustomGasFramework/releases/tag/v1.1.0)_
+
+***
+
+## apparelSets - List\<ThingDef\>
+
+<table><tr><td>Default Value</td><td>None</td></tr></table>
+
+A list of ThingDef lists that act the same as `<apparel>`, if a pawn is wearing all the items in any set they are immune.
+
+> Example
+> ```xml
+> <apparelSets>
+>    <li>Apparel_FlakPants</li>
+>    <li>Apparel_FlakJacket</li>
+>    <li>Apparel_FlakVest</li>
+> </apparelSets>
+> ```
+> _Added in [v1.1.0](https://github.com/NachoToast/SimpleCustomGasFramework/releases/tag/v1.1.0)_
+
+***
+
+## hediffs - List\<HediffDef\>
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
@@ -92,10 +167,11 @@ This includes hidden hediffs.
 >     <li MayRequire="Ludeon.RimWorld.Royalty">Neurocalculator</li>
 >     <li>DetoxifierLung</li>
 > </hediffs>
+> ```
 
 ***
 
-## genes - GeneDef
+## genes - List\<GeneDef\>
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
@@ -109,10 +185,11 @@ This includes endogenes and exogenes.
 >     <li>FireSpew</li>
 >     <li>LongjumpLegs</li>
 > </genes>
+> ```
 
 ***
 
-## traits - TraitDef
+## traits - List\<TraitDef\>
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
@@ -124,3 +201,18 @@ A list of traits that will render pawns immune if they have them.
 >     <li>Psychopath</li>
 >     <li>Pyromaniac</li>
 > </traits>
+> ```
+
+## lifestages - List\<LifeStageDef\>
+
+<table><tr><td>Default Value</td><td>None</td></tr></table>
+
+A list of lifestages that will render pawns immune if they are currently in that lifestage.
+
+> Example
+> ```xml
+>    <lifestages>
+>        <li>HumanlikeTeenager</li>
+>    </lifestages>
+> ```
+> _Added in [v1.1.0](https://github.com/NachoToast/SimpleCustomGasFramework/releases/tag/v1.1.0)_
