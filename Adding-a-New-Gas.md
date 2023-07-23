@@ -54,9 +54,9 @@ The def should contain a label and color at the very minimum. Other useful thing
             </li>
         </addsHediffs>
         <immunities>
-            <apparel>
-                <li>Apparel_GasMask</li>
-            </apparel>
+            <apparelPresets>
+                <li>FaceCoveringThick</li>
+            </apparelPresets>
         </immunities>
     </Def>
 
