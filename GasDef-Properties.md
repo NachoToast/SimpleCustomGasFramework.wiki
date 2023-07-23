@@ -264,10 +264,11 @@ Whether or not insects are affected by this gas, this is done by checking `pawn.
 > ```xml
 > <targetInsects>false</targetInsects>
 > ```
+> _Added in [v1.1.0](https://github.com/NachoToast/SimpleCustomGasFramework/releases/tag/v1.1.0)_
 
 ***
 
-### addsHediffs - [GasDef_AddsHediffs](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef_AddsHediff-Properties)
+### addsHediffs - List\<[GasDef_AddsHediffs](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef_AddsHediff-Properties)\>
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
