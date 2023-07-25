@@ -58,7 +58,7 @@ These don't need to be present in your `<li>` elements unless deviating from the
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
-A list of body parts this hediff will be applied to, if you specify multiple it will [randomly choose one based on their coverage](https://github.com/NachoToast/SimpleCustomGasFramework/blob/f4c093b7fea49553f291d85b58a7f109c051df72/Source/SCGF1.4/DefRelated/GasDef_AddsHediff.cs#L57-L62).
+A list of body parts this hediff will be applied to, if you specify multiple it will [randomly choose one based on their coverage](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.4/DefRelated/GasDef_AddsHediff.cs#L57-L62).
 
 If omitted, the hediff will be applied to the whole body.
 
