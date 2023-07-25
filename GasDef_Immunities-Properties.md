@@ -1,6 +1,6 @@
 A comprehensive documentation of all possible properties for the `<immunities>` element.
 
-Source: [GasDef_Immunities.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/e23685afb39e357d198249c07f86bc4f98f16cd2/Source/SCGF1.4/DefRelated/GasDef_Immunities.cs)
+Source: [GasDef_Immunities.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.4/DefRelated/GasDef_Immunities.cs)
 
 # Full Example
 
