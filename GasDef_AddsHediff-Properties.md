@@ -1,6 +1,6 @@
 A comprehensive documentation of all possible properties for the `<addsHediffs>` element.
 
-Source: [GasDef_AddsHediffs.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/f4c093b7fea49553f291d85b58a7f109c051df72/Source/SCGF1.4/DefRelated/GasDef_AddsHediff.cs)
+Source: [GasDef_AddsHediffs.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.4/DefRelated/GasDef_AddsHediff.cs)
 
 # Full Example
 
