@@ -1,6 +1,6 @@
 A comprehensive documentation of all possible properties for the `<Def Class="SCGF.GasDef">` element.
 
-Source: [GasDef.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/de6138612298c69cd7997435f9fb9bcf0ea251f8/Source/SCGF1.4/DefRelated/GasDef.cs)
+Source: [GasDef.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.4/DefRelated/GasDef.cs)
 
 # Full Example
 
@@ -288,7 +288,7 @@ Sets of immunity definitions, pawns that match **any** of these will be unaffect
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
-If this property is present, this gas wont be loaded as a valid custom gas by the framework. This is used so modders can reference the [vanilla gas defs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/c18d3938ba8a304e2484787bda40b9b93f06bed0/1.4/Defs/GasDefs/VanillaGases.xml) as "custom" gases in their code using [GasDefOf.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/e23685afb39e357d198249c07f86bc4f98f16cd2/Source/SCGF1.4/DefRelated/GasDefOf.cs).
+If this property is present, this gas wont be loaded as a valid custom gas by the framework. This is used so modders can reference the [vanilla gas defs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/1.4/Defs/GasDefs/VanillaGases.xml) as "custom" gases in their code using [GasDefOf.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.4/DefRelated/GasDefOf.cs).
 
 If this property is present, no other properties besides `<defName>` are required.
 
