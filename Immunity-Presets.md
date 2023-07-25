@@ -1,6 +1,6 @@
 This framework provides several predefined lists of apparel which you can reference in your gas def to easily mark apparel as granting immunity to the gas.
 
-Source: [ImmunityPresets.xml](https://github.com/NachoToast/SimpleCustomGasFramework/blob/efd5cb084510c56b0c4e80bf069be1026738d1d9/1.4/Defs/ImmunityPresets/ImmunityPresets.xml)
+Source: [ImmunityPresets.xml](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/1.4/Defs/ImmunityPresets/ImmunityPresets.xml)
 
 These lists can be patched to add modded apparel, and automatically-applied patches currently exist for:
 - [Apocrypha 2033 - Apparel](https://steamcommunity.com/sharedfiles/filedetails/?id=2970206222)
