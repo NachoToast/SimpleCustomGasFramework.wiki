@@ -60,7 +60,7 @@ It also doesn't include balaclavas for the same reason.
 
 # HeadCoveringThick
 
-Hazmat suits, hi-tech helmets that cover the entire head like cataphract helmets, etc...
+Hazmat masks, hi-tech helmets that cover the entire head like cataphract helmets, etc...
 
 <img src="https://static.wikia.nocookie.net/last-day-on-earth-survival/images/d/d9/Hazmat_Helmet.png/revision/latest?cb=20211109110433" width="50" />
 <img src="https://rimworldwiki.com/images/b/b5/CataphractHelmet.png" />
