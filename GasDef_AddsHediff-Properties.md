@@ -45,7 +45,7 @@ Identifier of the hediff to be applied.
 
 > (Unethical) Example
 > ```xml
-> <hediffDef>Carcinoma</hediffDef>
+> <hediff>Carcinoma</hediff>
 > ```
 
 ***
