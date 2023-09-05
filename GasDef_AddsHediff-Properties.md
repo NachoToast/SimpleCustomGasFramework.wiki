@@ -43,6 +43,8 @@ These properties **must** be defined in your `<li>` elements!
 
 Identifier of the hediff to be applied.
 
+Note that if the hediff specified has an 'infecter' comp (e.g. chemical burn, scratch) then you are **required** to include the `<partsToAffect>` property (see below).
+
 > (Unethical) Example
 > ```xml
 > <hediff>Carcinoma</hediff>
