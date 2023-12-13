@@ -32,7 +32,7 @@ Here's the main table from it:
 
 > Filled = whether or not the gases loaded were actually spawned in to every cell of the map. Pawns = number of waste rats on map.
 
-The test gases used are designed to be as computationally expensive as possible, you can see them [here](https://github.com/NachoToast/SimpleCustomGasFramework/tree/main/1.4/Source/Testing).
+The test gases used are designed to be as computationally expensive as possible, you can see them [here](https://github.com/NachoToast/SimpleCustomGasFramework/tree/e3241c31a86cf7bf519d2c6618c251758c7eb03d/Source/Testing).
 
 ## Updates
 
