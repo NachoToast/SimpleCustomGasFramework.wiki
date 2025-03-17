@@ -24,7 +24,7 @@ Where vanilla would be reduced to 27FPS and 648TPS in such a scenario, the frame
 
 ## Data
 
-All of this data comes from testing using the amazing [Dubs Performance Analyzer](https://github.com/Dubwise56/Dubs-Performance-Analyzer), the data has been compiled in [this excel spreadsheet](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/1.4/Source/Performance%20Metrics.xlsx).
+All of this data comes from testing using the amazing [Dubs Performance Analyzer](https://github.com/Dubwise56/Dubs-Performance-Analyzer), the data has been compiled in [this excel spreadsheet](https://github.com/NachoToast/SimpleCustomGasFramework/blob/e3241c31a86cf7bf519d2c6618c251758c7eb03d/Source/Testing/Performance%20Metrics.xlsx).
 
 Here's the main table from it:
 
