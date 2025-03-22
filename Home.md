@@ -4,6 +4,9 @@ Welcome to the Simple Custom Gas Framework wiki!
 
 The simple custom gas framework is a RimWorld mod that modifies the vanilla gas grid and provides a framework for adding custom gases to the game using only XML. You can find it [here](https://steamcommunity.com/sharedfiles/filedetails/?id=2999444522) on the Steam workshop.
 
+> [!CAUTION]
+> This wiki is for the 1.4 version of the mod. I'm still writing the 1.5 version!
+
 Gases added using this framework behave almost identically to the vanilla gases, with behaviour such as diffusion, dissipation, and even going through vents with minimal performance impact.
 
 You can easily configure gasses to apply hediffs to pawns, and include apparels, genes, traits, and other things that are immune to a gas.
