@@ -39,47 +39,67 @@ Source: [ApplyHediff.cs](https://github.com/NachoToast/SimpleCustomGasFramework/
 
 These properties **must** be defined!
 
-### hediffDef - HediffDef
+### hediffDef
+
+<table>
+<tr><td>Type</td><td>HediffDef</td></tr>
+<tr><td>Example</td><td>
+
+```xml
+<hediffDef>Anesthetic</hediffDef>
+```
+</td></tr>
+</table>
 
 The hediff to apply.
 
-> Example
-> ```xml
-> <hediffDef>Anesthetic</hediffDef>
-> ```
-
 ## Optional Properties
 
-### severityPerTick - float
+### severityPerTick
 
-<table><tr><td>Default Value</td><td>0.05</td></tr></table>
+<table>
+<tr><td>Type</td><td>Float</td></tr>
+<tr><td>Default</td><td>
+
+```xml
+<severityPerTick>0.05</severityPerTick>
+```
+</td></tr>
+</table>
 
 Base severity increase, cannot be 0. This value get multiplied by the severity multiplier (initially 1) just before the hediff is added.
 
-> Example
-> ```xml
-> <severityPerTick>0.05</severityPerTick>
-> ```
+### densityFactor
 
-### densityFactor - float
+<table>
+<tr><td>Type</td><td>Float</td></tr>
+<tr><td>Default</td><td>
 
-<table><tr><td>Default Value</td><td>1</td></tr></table>
+```xml
+<densityFactor>1</densityFactor>
+```
+</td></tr>
+</table>
 
-How much of an impact the gas density percentage has on the severity increase.
+How much of an impact the gas density (as a percentage) has on the severity increase.
 
-A value of 1 would mean that the severity increase is multiplied by the gas density as a percentage, e.g. if `severityPerTick` = 0.5, but the gas density was only 50%, the severity increase would be 0.25.
-
-> Example
-> ```xml
-> <densityFactor>0.5</densityFactor>
-> ```
+A value of 1 would mean that the severity increase is multiplied by the gas density, e.g. if `severityPerTick` = 0.5, but the gas density was only 50%, the severity increase would be 0.25.
 
 > [!TIP]
 > A value of 0 would mean the severity increase is not affected by the gas density at all.
 
-### impactedByStat - StatDef
+### impactedByStat
 
-<table><tr><td>Default Value</td><td>None</td></tr></table>
+<table>
+<tr><td>Type</td><td>StatDef</td></tr>
+<tr><td>Default</td><td>None</td></tr>
+<tr><td>Example</td><td>
+
+```xml
+<impactedByStat>ToxicEnvironmentResistance</impactedByStat>
+```
+</td></tr>
+</table>
 
 The stat to use as a multiplier for the severity increase.
 
