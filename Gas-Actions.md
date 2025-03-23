@@ -1,19 +1,156 @@
-> Source: [GasAction.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/GasAction.cs)
-
 # ApplyHediff
-
-> Source: [ApplyHediff.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Actions/ApplyHediff.cs)
 
 Gives a pawn a hediff, or increases the severity of an existing hediff.
 
+Source: [ApplyHediff.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Actions/ApplyHediff.cs)
+
 ## Full Example
 
-_TBD_
+```xml
+<li Class="SCGF.Actions.ApplyHediff">
+
+    <!-- Give the Anesthetic hediff. -->
+    <hediffDef>Anesthetic</hediffDef>
+
+    <!-- Increase severity by a base value of 0.05. -->
+    <severityPerTick>0.05</severityPerTick>
+
+    <!-- Severity increase should be multiplied by 0.5 x the gas density. -->
+    <densityFactor>0.5</densityFactor>
+
+    <!-- And further multiply severity increase based on the pawn's ToxicEnvironmentResistance stat. -->
+    <impactedByStat>ToxicEnvironmentResistance</impactedByStat>
+
+    <!-- With that stat value being multiplied by 2. -->
+    <statImpactFactor>2</statImpactFactor>
+
+    <!-- If at the final stage of the hediff (sedated), severity increase should be multiplied by 0.25. -->
+    <finalStageFactor>0.25</finalStageFactor>
+
+    <!-- The hediff should be randomly given to either the torso or heart. -->
+    <partsToAffect>
+        <li>Torso</li>
+        <li>Heart</li>
+    </partsToAffect>
+</li>
+```
 
 ## Required Properties
 
-_TBD_
+These properties **must** be defined!
+
+### hediffDef - HediffDef
+
+The hediff to apply.
+
+> Example
+> ```xml
+> <hediffDef>Anesthetic</hediffDef>
+> ```
+
+***
 
 ## Optional Properties
 
-_TBD_
+### severityPerTick - float
+
+<table><tr><td>Default Value</td><td>0.05</td></tr></table>
+
+Base severity increase, cannot be 0. This value get multiplied by the severity multiplier (initially 1) just before the hediff is added.
+
+> Example
+> ```xml
+> <severityPerTick>0.05</severityPerTick>
+> ```
+
+***
+
+### densityFactor - float
+
+<table><tr><td>Default Value</td><td>1</td></tr></table>
+
+How much of an impact the gas density percentage has on the severity increase.
+
+A value of 1 would mean that the severity increase is multiplied by the gas density as a percentage, e.g. if `severityPerTick` = 0.5, but the gas density was only 50%, the severity increase would be 0.25.
+
+A value of 0 would mean the severity increase is not affected by the gas density at all.
+
+> Example
+> ```xml
+> <densityFactor>0.5</densityFactor>
+> ```
+
+***
+
+### impactedByStat - StatDef
+
+<table><tr><td>Default Value</td><td>None</td></tr></table>
+
+The stat to use as a multiplier for the severity increase.
+
+By default this is inverted, meaning a higher stat value will reduce the severity increase.
+
+For example, if the stat is `ToxicEnvironmentResistance`, and `severityPerTick` = 0.5, a pawn with a ToxicEnvironmentResistance of 25% would only get a severity increase of 0.375, and a pawn with 75% would get 0.125.
+
+> Example
+> ```xml
+> <impactedByStat>ToxicEnvironmentResistance</impactedByStat>
+> ```
+
+***
+
+### statImpactFactor - float
+
+<table><tr><td>Default Value</td><td>1</td></tr></table>
+
+Multiplier for the stat value, cannot be 0. Only needed if `impactedByStat` is defined.
+
+> Example
+> ```xml
+> <statImpactFactor>2</statImpactFactor>
+> ```
+
+***
+
+### finalStageFactor - float
+
+<table><tr><td>Default Value</td><td>1</td></tr></table>
+
+Multiplier for the severity increase if the hediff is at its final (last) stage.
+
+> Example
+> ```xml
+> <finalStageFactor>0.25</finalStageFactor>
+> ```
+
+***
+
+### partsToAffect - List\<BodyPartDef\>
+
+<table><tr><td>Default Value</td><td>Empty</td></tr></table>
+
+List of body parts to apply the hediff to.
+
+If none a specified, the whole body will be the target. If multiple are specified, a random non-missing one is chosen based on it's coverage.
+
+> Example
+> ```xml
+> <partsToAffect>
+>     <li>Torso</li>
+>     <li>Heart</li>
+> </partsToAffect>
+> ```
+
+***
+
+# DoToxicDamage
+
+Emulates the effects of tox gas, applying toxic buildup; no properties.
+
+Source: [DoToxicDamage.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Actions/DoToxicDamage.cs)
+
+## Full Example
+
+```xml
+<li Class="SCGF.Actions.DoToxicDamage" />
+```
