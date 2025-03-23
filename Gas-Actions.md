@@ -105,51 +105,56 @@ The stat to use as a multiplier for the severity increase.
 
 For example, if the stat is `ToxicEnvironmentResistance`, and `severityPerTick` = 0.5, a pawn with a ToxicEnvironmentResistance of 25% would only get a severity increase of 0.375, and a pawn with 75% would get 0.125.
 
-> Example
-> ```xml
-> <impactedByStat>ToxicEnvironmentResistance</impactedByStat>
-> ```
-
 > [!TIP]
 > By default this is inverted, meaning a higher stat value will reduce the severity increase. If you want to have this not inverted, you can set `statImpactFactor` to -1.
 
-### statImpactFactor - float
+### statImpactFactor
 
-<table><tr><td>Default Value</td><td>1</td></tr></table>
+<table>
+<tr><td>Type</td><td>Float</td></tr>
+<tr><td>Default</td><td>
+
+```xml
+<statImpactFactor>1</statImpactFactor>
+```
+</td></tr>
+</table>
 
 Multiplier for the stat value, cannot be 0. Only needed if `impactedByStat` is defined.
 
-> Example
-> ```xml
-> <statImpactFactor>2</statImpactFactor>
-> ```
+### finalStageFactor
 
-### finalStageFactor - float
+<table>
+<tr><td>Type</td><td>Float</td></tr>
+<tr><td>Default</td><td>
 
-<table><tr><td>Default Value</td><td>1</td></tr></table>
+```xml
+<finalStageFactor>1</finalStageFactor>
+```
+</td></tr>
+</table>
 
 Multiplier for the severity increase if the hediff is at its final (last) stage.
 
-> Example
-> ```xml
-> <finalStageFactor>0.25</finalStageFactor>
-> ```
-
 ### partsToAffect - List\<BodyPartDef\>
 
-<table><tr><td>Default Value</td><td>Empty</td></tr></table>
+<table>
+<tr><td>Type</td><td>List&lt;BodyPartDef&gt;</td></tr>
+<tr><td>Default</td><td>Empty List</td></tr>
+<tr><td>Example</td><td>
+
+```xml
+<partsToAffect>
+    <li>Torso</li>
+    <li>Heart</li>
+</partsToAffect>
+```
+</td></tr>
+</table>
 
 List of body parts to apply the hediff to.
 
 If none are specified, the whole body will be the target. If multiple are specified, a random non-missing one is chosen based on it's coverage.
-
-> Example
-> ```xml
-> <partsToAffect>
->     <li>Torso</li>
->     <li>Heart</li>
-> </partsToAffect>
-> ```
 
 # DoToxicDamage
 
