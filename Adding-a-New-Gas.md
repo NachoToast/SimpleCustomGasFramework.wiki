@@ -75,16 +75,16 @@ The `ParentName="GasBase"` attribute means the gas inherits properties from the 
 >         <!-- ... -->
 >     </SCGF.GasDef>
 > 
->     <!-- This gas is blocked by cloth masks and veils. -->
+>     <!-- This gas will apply even if the pawn is wearing a gas mask, but not if they're wearing a marine helmet. -->
 >     <SCGF.GasDef ParentName="GasBase">
 >         <!-- ... -->
->         <appliesTo Inherit="False">
->             <li Class="SCGF.Filters.ApparelTiers">
->                 <tierDefs>
->                     <li>MouthCoveringThin</li>
->                 </tierDefs>
+>         <immunityWhen Inherit="False">
+>             <li Class="SCGF.Filters.ProtectiveApparel">
+>                 <types>
+>                     <li>Head</li>
+>                 </types>
 >             </li>
->         </appliesTo>
+>         </immunityWhen>
 >         <!-- ... -->
 >     </SCGF.GasDef>
 > </Defs>
