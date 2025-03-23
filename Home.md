@@ -1,27 +1,22 @@
-Welcome to the Simple Custom Gas Framework wiki!
+![image](images/WikiPreview.png)
 
-![image](https://raw.githubusercontent.com/NachoToast/SimpleCustomGasFramework/main/About/Preview.png)
+The Simple Custom Gas Framework is a RimWorld mod that allows modders to add custom gases to the game using only XML. You can find it [here on the Steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2999444522). This is accomplished mostly thanks to [Performance Fish](https://github.com/bbradson/Performance-Fish), SCGF mainly just adds another layer of abstraction on top of it.
 
-The simple custom gas framework is a RimWorld mod that modifies the vanilla gas grid and provides a framework for adding custom gases to the game using only XML. You can find it [here](https://steamcommunity.com/sharedfiles/filedetails/?id=2999444522) on the Steam workshop.
+Gases added using this framework behave identically to the vanilla gases, including behaviours like diffusion and dissipation.
 
-> [!CAUTION]
-> This wiki is for the 1.4 version of the mod. I'm still writing the 1.5 version!
+You can easily configure gases to apply hediffs to pawns, and customise which apparels, genes, traits, and many other things can make pawns immune to them.
 
-Gases added using this framework behave almost identically to the vanilla gases, with behaviour such as diffusion, dissipation, and even going through vents with minimal performance impact.
-
-You can easily configure gasses to apply hediffs to pawns, and include apparels, genes, traits, and other things that are immune to a gas.
-
-See the [Adding a New Gas](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/Adding-a-New-Gas) wiki page to get started adding a custom gas!
+See the [Adding a New Gas page](Adding-a-New-Gas.md) to get started!
 
 # FAQ
 
 Can this be added/removed from existing saves?
 
-> Yes, this mod can be added and removed from existing saves without any major issues. See the [Saving](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/Saving) wiki page for more details.
+> Yes, this mod can be added and removed from existing saves without any major issues. You might get a few one-time errors appearing in the console about missing/unknown Defs, but these can be safely ignored.
 
 How much does this impact performance?
 
-> Minimally, see the [Performance](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/Performance) wiki page for more details.
+> In normal gameplay, performance should actually be better than in vanilla, thanks to the gas grid optimisations in Performance Fish.
 
 Why does this require the Biotech DLC?
 

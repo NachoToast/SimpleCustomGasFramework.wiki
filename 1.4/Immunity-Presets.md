@@ -1,3 +1,6 @@
+> [!CAUTION]
+> This page is for the 1.4 version of the mod, [see latest version instead](../Apparel-Tiers.md).
+
 This framework provides several predefined lists of apparel which you can reference in your gas def to easily mark apparel as granting immunity to the gas.
 
 Source: [ImmunityPresets.xml](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/1.4/Defs/ImmunityPresets/ImmunityPresets.xml)

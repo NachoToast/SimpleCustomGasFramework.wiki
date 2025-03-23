@@ -1,3 +1,6 @@
+> [!CAUTION]
+> This page is for the 1.4 version of the mod, described behaviours are not applicable to the latest version.
+
 # Performance
 
 A valid concern is how this framework impacts the performance, does having lots of custom gases reduce TPS/FPS?

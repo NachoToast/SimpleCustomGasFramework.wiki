@@ -1,3 +1,7 @@
+> [!CAUTION]
+> This page is for the 1.4 version of the mod, [see latest version instead](../Gas-Actions.md).
+
+
 A comprehensive documentation of all possible properties for the `<addsHediffs>` element.
 
 Source: [GasDef_AddsHediffs.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.4/DefRelated/GasDef_AddsHediff.cs)

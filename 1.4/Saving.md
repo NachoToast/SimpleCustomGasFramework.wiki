@@ -1,3 +1,6 @@
+> [!CAUTION]
+> This page is for the 1.4 version of the mod, described behaviours are not applicable to the latest version.
+
 This page talks about the behaviour of the framework when removing gas mods (and/or the entire framework) from saves.
 
 As with all XML mods, its recommended that you deconstruct or destroy any things related to them on the map before removing them.

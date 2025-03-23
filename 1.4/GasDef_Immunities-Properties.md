@@ -1,3 +1,6 @@
+> [!CAUTION]
+> This page is for the 1.4 version of the mod, [see latest version instead](../Gas-Filters.md).
+
 A comprehensive documentation of all possible properties for the `<immunities>` element.
 
 Source: [GasDef_Immunities.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.4/DefRelated/GasDef_Immunities.cs)
@@ -120,7 +123,7 @@ A list of apparel ThingDefs that will render their wearers immune (only 1 item r
 
 ***
 
-## apparelPresets - List\<[ImmunityPreset](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/Immunity-Presets)\>
+## apparelPresets - List\<[ImmunityPreset](./Immunity-Presets.md)\>
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
 
