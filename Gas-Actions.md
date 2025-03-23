@@ -136,7 +136,7 @@ Multiplier for the stat value, cannot be 0. Only needed if `impactedByStat` is d
 
 Multiplier for the severity increase if the hediff is at its final (last) stage.
 
-### partsToAffect - List\<BodyPartDef\>
+### partsToAffect
 
 <table>
 <tr><td>Type</td><td>List&lt;BodyPartDef&gt;</td></tr>
