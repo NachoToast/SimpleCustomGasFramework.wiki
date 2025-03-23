@@ -48,8 +48,6 @@ The hediff to apply.
 > <hediffDef>Anesthetic</hediffDef>
 > ```
 
-***
-
 ## Optional Properties
 
 ### severityPerTick - float
@@ -62,8 +60,6 @@ Base severity increase, cannot be 0. This value get multiplied by the severity m
 > ```xml
 > <severityPerTick>0.05</severityPerTick>
 > ```
-
-***
 
 ### densityFactor - float
 
@@ -81,8 +77,6 @@ A value of 1 would mean that the severity increase is multiplied by the gas dens
 > [!TIP]
 > A value of 0 would mean the severity increase is not affected by the gas density at all.
 
-***
-
 ### impactedByStat - StatDef
 
 <table><tr><td>Default Value</td><td>None</td></tr></table>
@@ -99,8 +93,6 @@ For example, if the stat is `ToxicEnvironmentResistance`, and `severityPerTick` 
 > [!TIP]
 > By default this is inverted, meaning a higher stat value will reduce the severity increase. If you want to have this not inverted, you can set `statImpactFactor` to -1.
 
-***
-
 ### statImpactFactor - float
 
 <table><tr><td>Default Value</td><td>1</td></tr></table>
@@ -112,8 +104,6 @@ Multiplier for the stat value, cannot be 0. Only needed if `impactedByStat` is d
 > <statImpactFactor>2</statImpactFactor>
 > ```
 
-***
-
 ### finalStageFactor - float
 
 <table><tr><td>Default Value</td><td>1</td></tr></table>
@@ -124,8 +114,6 @@ Multiplier for the severity increase if the hediff is at its final (last) stage.
 > ```xml
 > <finalStageFactor>0.25</finalStageFactor>
 > ```
-
-***
 
 ### partsToAffect - List\<BodyPartDef\>
 
@@ -142,8 +130,6 @@ If none are specified, the whole body will be the target. If multiple are specif
 >     <li>Heart</li>
 > </partsToAffect>
 > ```
-
-***
 
 # DoToxicDamage
 

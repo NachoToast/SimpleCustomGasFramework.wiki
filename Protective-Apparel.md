@@ -23,8 +23,6 @@ The Mouth, Face, and Head ProtectiveApparelDefs also utilise XML inheritance, i.
 </SCGF.GasDef>
 ```
 
-***
-
 # Mouth
 
 Protective apparel that covers the mouth, such as hi-tech face masks. Use for gases that target the respiratory system.
@@ -34,15 +32,11 @@ Protective apparel that covers the mouth, such as hi-tech face masks. Use for ga
 > [!IMPORTANT]
 > This is the `<immunityWhen>` value of `GasBase`, so don't need to include it in your GasDef unless you aren't inheriting from `GasBase`
 
-***
-
 # Face
 
 Protective apparel that covers the whole face, such as gas masks. Use for gases that also target the eyes, mouth, or nose.
 
 ![image](images/ProtectiveApparelTypes/Face.png)
-
-***
 
 # Head
 
@@ -50,12 +44,8 @@ Protective apparel that covers the whole head, such as hazmat masks and hi-tech 
 
 ![image](images/ProtectiveApparelTypes/Head.png)
 
-***
-
 # Body
 
 Protective apparel that covers the whole body (excluding the head), such as hazmat suits and advanced armours. Use (in combination with Head) for gases that target the skin.
 
 ![image](images/ProtectiveApparelTypes/Body.png)
-
-***
