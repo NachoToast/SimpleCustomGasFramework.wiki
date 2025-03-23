@@ -135,7 +135,7 @@ The following 3 steps will spawn in your custom gas via explosions. In order for
 </Defs>
 ```
 
-The imporant parts here are `<explosionColorEdge>`, which should generally be the same as the GasDef colour with some added transparency (the 4th number, I find 13 to be a good value), and `<modExtensions>`, which tells the framework what custom gas type to use.
+The important parts here are `<explosionColorEdge>`, which should generally be the same as the GasDef colour with some added transparency (the 4th number, I find 13 to be a good value), and `<modExtensions>`, which tells the framework what custom gas type to use.
 
 Now the DamageDef is setup, you can reference it in the steps below.
 
@@ -145,7 +145,7 @@ Now the DamageDef is setup, you can reference it in the steps below.
 
 ```xml
 <!-- 1.5/Defs/ThingDefs_Buildings/Buildings_Security.xml -->
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
     <!-- Mostly copied from RimWorld's TrapIED_Smoke ThingDef -->
     <ThingDef ParentName="TrapIEDBase">
@@ -185,6 +185,7 @@ Now the DamageDef is setup, you can reference it in the steps below.
 
 > [!TIP]
 > You can test the IED explosion using the "T: 300 damage" debug action!
+> 
 > ![image](images/DebugDamage.png)
 
 ## 3b. Mortar Shell
@@ -268,7 +269,7 @@ Now the DamageDef is setup, you can reference it in the steps below.
 ```
 
 
-## 3. Launcher
+## 3c. Launcher
 
 ![image](images/Launcher.png)
 
@@ -368,7 +369,6 @@ Now the DamageDef is setup, you can reference it in the steps below.
         <projectile>
             <speed>40</speed>
             <damageDef>NachoToast_KnockoutGasSmoke</damageDef>
-            <!-- Use default damage from explosion def -->
             <explosionRadius>2.4</explosionRadius>
             <ai_IsIncendiary>true</ai_IsIncendiary>
             <arcHeightFactor>0.2</arcHeightFactor>
@@ -383,7 +383,5 @@ Now the DamageDef is setup, you can reference it in the steps below.
 
 That's it, your gas should now work!
 
+Hopefully you found this guide easy to follow. If you have any feedback or noticed any mistakes, please reach out!
 
-# Feedback
-
-Did you find this guide easy to follow? Is there a mistake somewhere? Any feedback is appreciated.
