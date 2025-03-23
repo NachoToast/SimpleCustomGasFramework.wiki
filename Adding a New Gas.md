@@ -382,6 +382,3 @@ Now the DamageDef is setup, you can reference it in the steps below.
 # Done
 
 That's it, your gas should now work!
-
-Hopefully you found this guide easy to follow. If you have any feedback or noticed any mistakes, please reach out!
-
