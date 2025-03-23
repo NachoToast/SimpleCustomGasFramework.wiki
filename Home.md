@@ -1,6 +1,8 @@
 ![image](images/WikiPreview.png)
 
-The Simple Custom Gas Framework is a RimWorld mod that allows modders to add custom gases to the game using only XML. You can find it [here on the Steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2999444522). This is accomplished mostly thanks to [Performance Fish](https://github.com/bbradson/Performance-Fish), SCGF mainly just adds another layer of abstraction on top of it.
+The Simple Custom Gas Framework is a RimWorld mod that allows modders to add custom gases to the game using only XML. You can find it [here on the Steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2999444522).
+
+It requires [Performance Fish](https://github.com/bbradson/Performance-Fish), SCGF is basically just a layer of abstraction on top of it.
 
 Gases added using this framework behave identically to the vanilla gases, including behaviours like diffusion and dissipation.
 
