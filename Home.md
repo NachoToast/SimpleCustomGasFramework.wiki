@@ -2,8 +2,6 @@
 
 The Simple Custom Gas Framework is a RimWorld mod that allows modders to add custom gases to the game using only XML. You can find it [here on the Steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2999444522).
 
-It requires [Performance Fish](https://github.com/bbradson/Performance-Fish), SCGF is basically just a layer of abstraction on top of it.
-
 Gases added using this framework behave identically to the vanilla gases, including behaviours like diffusion and dissipation.
 
 You can easily configure gases to apply hediffs to pawns, and customise which apparels, genes, traits, and many other things can make pawns immune to them.
@@ -18,8 +16,17 @@ Can this be added/removed from existing saves?
 
 How much does this impact performance?
 
-> In normal gameplay, performance should actually be better than in vanilla, thanks to the gas grid optimisations in Performance Fish.
+> In normal gameplay, performance should actually be better than in vanilla, thanks to the gas grid optimisations in [Performance Fish](https://github.com/bbradson/Performance-Fish).
 
 Why does this require the Biotech DLC?
 
 > RimWorld's `GasUtility.PawnGasEffectsTick()` method, which handles gas applying hediffs logic, only runs when Biotech is active.
+
+# Mods Using This Framework
+
+A list of mods that use this framework, let me know if you want yours on here!
+
+- [Knockout Gas](https://github.com/NachoToast/RimWorldKnockoutGas)
+- [Tear Gas](https://github.com/NachoToast/RimWorldTearGas)
+- [Gas Vents](https://github.com/NachoToast/RimWorldGasVents)
+- [Mustard Gas](https://github.com/NachoToast/RimWorldMustardGas)
