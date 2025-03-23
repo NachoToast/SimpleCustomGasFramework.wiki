@@ -86,7 +86,7 @@ How much of an impact the gas density (as a percentage) has on the severity incr
 A value of 1 would mean that the severity increase is multiplied by the gas density, e.g. if `severityPerTick` = 0.5, but the gas density was only 50%, the severity increase would be 0.25.
 
 > [!TIP]
-> A value of 0 would mean the severity increase is not affected by the gas density at all.
+> A value of 0 would mean severity increase is not affected by the gas density at all.
 
 ### impactedByStat
 
@@ -106,7 +106,7 @@ The stat to use as a multiplier for the severity increase.
 For example, if the stat is `ToxicEnvironmentResistance`, and `severityPerTick` = 0.5, a pawn with a ToxicEnvironmentResistance of 25% would only get a severity increase of 0.375, and a pawn with 75% would get 0.125.
 
 > [!TIP]
-> By default this is inverted, meaning a higher stat value will reduce the severity increase. If you want to have this not inverted, you can set `statImpactFactor` to -1.
+> By default this is inverted, meaning a higher stat value will **reduce** the severity increase. If you want to have this not inverted, you can set `statImpactFactor` to -1.
 
 ### statImpactFactor
 
