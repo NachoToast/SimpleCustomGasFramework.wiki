@@ -8,7 +8,7 @@ Gases added using this framework behave identically to the vanilla gases, includ
 
 You can easily configure gases to apply hediffs to pawns, and customise which apparels, genes, traits, and many other things can make pawns immune to them.
 
-See the [Adding a New Gas page](Adding-a-New-Gas.md) to get started!
+See the [[Adding a New Gas page|Adding-a-New-Gas]] to get started!
 
 # FAQ
 
