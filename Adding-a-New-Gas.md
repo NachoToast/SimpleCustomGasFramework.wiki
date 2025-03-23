@@ -91,10 +91,7 @@ The `ParentName="GasBase"` attribute means the gas inherits properties from the 
 > ```
 > </details>
 
-
-<!-- TODO: gas def properties link -->
-
-A full list of properties you can give your GasDef can be found on the [GasDef Properties wiki page](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef-Properties), I recommended at least having a brief look through them.
+A full list of properties you can give your GasDef can be found on the [[GasDef Properties wiki page|[1.4]-GasDef-Properties]], I recommended at least having a brief look through them.
 
 Now you can test that your custom gas is working simply by launching RimWorld, the debug log should include a message indicating how many custom gases it found.
 
