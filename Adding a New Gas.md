@@ -1,27 +1,25 @@
-This page will guide you through adding your own custom gas to the game.
+This page will guide you through adding your own custom gas to the game using the framework. Code snippets and screenshots shown are from my [knockout gas mod](https://github.com/NachoToast/RimWorldKnockoutGas).
 
-You only need XML to do this, the framework does all the C# heavy lifting behind the scenes for you.
+> [!IMPORTANT]
+> This guide assumes you know the the basics of RimWorld XML modding, like what folder structure to follow and how Defs work. If you aren't at that stage yet, check out some [modding tutorials on the RimWorld wiki](https://rimworldwiki.com/wiki/Modding_Tutorials).
 
-The gas being implemented in example code snippets and screenshots is knockout gas, from my [knockout gas mod](https://github.com/NachoToast/RimWorldKnockoutGas).
 
 # 1. Adding The Framework
 
-Obviously your mod requires this framework in order for the custom gas to work. So be sure to include the packageId (`NachoToast.SCGF`) in the `<loadAfter` and `<modDependencies>` elements of your `About.xml`:
+Obviously your mod requires this framework in order for the custom gas to work. So be sure to include it in the `<modDependencies>` and `<loadAfter>` nodes of the `About.xml` file.
 
 ```xml
 <!-- About/About.xml -->
-<?xml version="1.0" encoding="utf-8" ?>
+<!-- https://rimworldwiki.com/wiki/Modding_Tutorials/About.xml -->
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
 	<name>Knockout Gas</name>
-	<author>NachoToast</author>
-	<supportedVersions>
-		<li>1.4</li>
-	</supportedVersions>
 	<packageId>NachoToast.KnockoutGas</packageId>
-	<loadAfter>
-		<li>NachoToast.SCGF</li>
-	</loadAfter>
+	<author>NachoToast</author>
 	<description>Create knockout gas, which causes biological lifeforms to slowly become unconscious.</description>
+	<supportedVersions>
+		<li>1.5</li>
+	</supportedVersions>
     <modDependencies>
         <li>
             <packageId>NachoToast.SCGF</packageId>
@@ -30,109 +28,145 @@ Obviously your mod requires this framework in order for the custom gas to work. 
             <downloadUrl>https://github.com/NachoToast/SimpleCustomGasFramework/releases/latest</downloadUrl>
         </li>
     </modDependencies>
+	<loadAfter>
+		<li>NachoToast.SCGF</li>
+	</loadAfter>
 </ModMetaData>
 ```
 
 # 2. Creating the GasDef
 
-Now you can make any number of defs that have the class "SCGF.GasDef", these will be detected by the framework when the game launches.
-
-The def should contain a label and color at the very minimum. Other useful things to include are `<addsHediffs>` and `<immunities>`, as shown below:
+Now you can make any number of `SCGF.GasDef` defs, these will be detected by the framework when the game launches. They should contain a `<label>` and `<color>` at the very minimum.
 
 ```xml
-<!-- 1.4/Defs/GasDefs/KnockoutGas.xml -->
-<?xml version="1.0" encoding="utf-8" ?>
+<!-- 1.5/Defs/GasDefs/KnockoutGas.xml -->
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
-    <Def Class="SCGF.GasDef">
+    <SCGF.GasDef ParentName="GasBase">
         <defName>KnockoutGas</defName>
         <label>knockout gas</label>
         <color>(0, 140, 142)</color>
-        <addsHediffs>
-            <li>
-                <hediff>NachoToast_KnockoutGas</hediff>
+        <actions>
+            <li Class="SCGF.Actions.ApplyHediff">
+                <hediff>Anesthetic</hediff>
             </li>
-        </addsHediffs>
-        <immunities>
-            <apparelPresets>
-                <li>FaceCoveringThick</li>
-            </apparelPresets>
-        </immunities>
-    </Def>
-
+        </actions>
+    </SCGF.GasDef>
 </Defs>
 ```
 
-A full list of the properties you can give your GasDef can be found on the [GasDef Properties](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef-Properties) wiki page. I recommended that you have at least a brief look at it.
+The `ParentName="GasBase"` attribute means the gas inherits properties from the `GasBase` GasDef, like only applying to organic pawns and being stopped by gas masks.
 
-You can test to make sure your custom gas has been found by the framework simply by launching RimWorld, the debug log should include a message indicating how many custom gases it found:
+> [!TIP]
+> If you desire different mechanics (e.g. the gas applying to mechanoids instead of organic pawns), keep inheriting from `GasBase` and disable inheritance on relevant subnodes.
+> <details>
+> <summary>See Examples</summary>
+> 
+> ```xml
+> <!-- 1.5/Defs/GasDefs/BlahBlahBlah.xml -->
+> <?xml version="1.0" encoding="utf-8"?>
+> <Defs>
+>     <!-- This gas only targets mechanoids. -->
+>     <SCGF.GasDef ParentName="GasBase">
+>         <!-- ... -->
+>         <appliesTo Inherit="False">
+>             <li Class="SCGF.Filters.Mechanoids" />
+>         </appliesTo>
+>         <!-- ... -->
+>     </SCGF.GasDef>
+> 
+>     <!-- This gas is blocked by cloth masks and veils. -->
+>     <SCGF.GasDef ParentName="GasBase">
+>         <!-- ... -->
+>         <appliesTo Inherit="False">
+>             <li Class="SCGF.Filters.ApparelTiers">
+>                 <tierDefs>
+>                     <li>MouthCoveringThin</li>
+>                 </tierDefs>
+>             </li>
+>         </appliesTo>
+>         <!-- ... -->
+>     </SCGF.GasDef>
+> </Defs>
+> ```
+> </details>
 
-![image](https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/e9e74154-c09a-44ba-9161-9a759d10a51d)
+
+<!-- TODO: gas def properties link -->
+
+A full list of properties you can give your GasDef can be found on the [GasDef Properties wiki page](https://github.com/NachoToast/SimpleCustomGasFramework/wiki/GasDef-Properties), I recommended at least having a brief look through them.
+
+Now you can test that your custom gas is working simply by launching RimWorld, the debug log should include a message indicating how many custom gases it found.
+
+![image](images/DebugLog.png)
 
 You can also see how the gas looks and behaves by using the "Add gas..." debug action on a map:
 
-<p float="left">
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/2f1aa600-a2be-4712-ad11-92a5f65d51bc" />
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/d9bdef42-1d46-4dcc-b802-19eb098fffd1" />
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/91e0a1d9-e334-49a2-be49-df7d1d908e75" />
-</p>
+![image](images/DebugAddGas.png)
 
 # 3. Utilizing the Gas
 
-Now that your gas exists, it's time to do something with it! In order for your gas to actually appear outside of using the dev tool, you need to attach a `<modExtension>` element to `ThingDef`s that produce gas:
+Now that your gas exists, it's time to do something with it!
+
+The following 3 steps will spawn in your custom gas via explosions. In order for this to work, you need a add a DamageDef.
 
 ```xml
-<modExtensions>
-    <li Class="SCGF.CustomGasExtension">
-        <gasDef>KnockoutGas</gasDef>
-    </li>
-</modExtensions>
+<!-- 1.5/Defs/DamageDefs/Damages_Misc.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- Mostly copied from RimWorld's Smoke DamageDef -->
+    <DamageDef>
+        <defName>NachoToast_KnockoutGasSmoke</defName>
+        <label>knockout gas</label>
+        <canInterruptJobs>false</canInterruptJobs>
+        <makesBlood>false</makesBlood>
+        <defaultDamage>0</defaultDamage>
+        <explosionCellFleck>BlastExtinguisher</explosionCellFleck>
+        <explosionColorEdge>(0, 140, 142, 13)</explosionColorEdge>
+        <harmsHealth>false</harmsHealth>
+        <soundExplosion>Explosion_Smoke</soundExplosion>
+        <combatLogRules>Damage_Smoke</combatLogRules>
+        <modExtensions>
+            <li Class="SCGF.CustomGasExtension">
+                <gasDef>KnockoutGas</gasDef>
+            </li>
+        </modExtensions>
+    </DamageDef>
+</Defs>
 ```
 
-As of version 1.0.1, you can use the vanilla gas names here as well.
+The imporant parts here are `<explosionColorEdge>`, which should generally be the same as the GasDef colour with some added transparency (the 4th number, I find 13 to be a good value), and `<modExtensions>`, which tells the framework what custom gas type to use.
 
-You also need to use 'Unused' as the 'postExplosionGasType' when applicable:
+Now the DamageDef is setup, you can reference it in the steps below.
 
-```xml
-<postExplosionGasType>Unused</postExplosionGasType>
-```
+## 3a. IED Trap
 
-Some examples of such things are below:
-
-## 1. IED Trap
-
-<p float="left">
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/874e2bbf-b22d-4c3c-b129-6e57a802a609" />
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/24ec34a5-8933-450e-ab47-3ca768fb84c8" />
-</p>
+![image](images/IED.png)
 
 ```xml
+<!-- 1.5/Defs/ThingDefs_Buildings/Buildings_Security.xml -->
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-
-    <!-- IED knockout gas trap -->
-
-    <!-- based on TrapIED_Smoke -->
+    <!-- Mostly copied from RimWorld's TrapIED_Smoke ThingDef -->
     <ThingDef ParentName="TrapIEDBase">
         <defName>NachoToast_TrapIED_KnockoutGas</defName>
         <label>IED Knockout gas trap</label>
         <description>A pair of knockout gas shells connected to a trigger which detonates on touch or bullet impact. Since it is hidden in the surrounding terrain, it cannot be placed adjacent to other traps. Animals can sense these when calm.</description>
         <descriptionHyperlinks>
-            <HediffDef>NachoToast_KnockoutGas</HediffDef>
+            <HediffDef>Anesthetic</HediffDef>
         </descriptionHyperlinks>
         <graphicData>
-            <texPath>Things/Building/Security/IEDKnockoutGas</texPath>
+            <texPath>Things/Building/Security/IEDSmoke</texPath>
         </graphicData>
         <uiOrder>47</uiOrder>
         <costList>
-            <NachoToast_Shell_KnockoutGas>2</NachoToast_Shell_KnockoutGas>
+            <Shell_Smoke>2</Shell_Smoke>
         </costList>
         <comps>
             <li Class="CompProperties_Explosive">
                 <explosiveRadius>8.6</explosiveRadius>
-                <explosiveDamageType>Smoke</explosiveDamageType>
+                <explosiveDamageType>NachoToast_KnockoutGasSmoke</explosiveDamageType>
                 <startWickHitPointsPercent>0.2</startWickHitPointsPercent>
-                <postExplosionGasType>Unused</postExplosionGasType>
                 <wickTicks>15</wickTicks>
                 <startWickOnDamageTaken>
                     <li>Bullet</li>
@@ -142,55 +176,49 @@ Some examples of such things are below:
             </li>
         </comps>
         <specialDisplayRadius>8.6</specialDisplayRadius>
-        <modExtensions>
-            <li Class="SCGF.CustomGasExtension">
-                <gasDef>KnockoutGas</gasDef>
-            </li>
-        </modExtensions>
+        <researchPrerequisites>
+            <li>GasOperation</li>
+        </researchPrerequisites>
     </ThingDef>
-
 </Defs>
 ```
 
-> Pro tip: You can test the IED explosion using the "T: 300 damage" debug action!
+> [!TIP]
+> You can test the IED explosion using the "T: 300 damage" debug action!
+> ![image](images/DebugDamage.png)
 
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/cd29524a-7cc5-42e2-bfa7-653f4f091ece" width="200" />
-
-## 2. Mortar Shell
+## 3b. Mortar Shell
 
 <p float="left">
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/ad62de59-dcd1-48d7-85a5-6700d33b3d6c" />
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/608a30ad-40c2-4dbf-b702-daf0226be0f3" />
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/a5937970-5acd-42ee-89c0-6b7af74fe417" />
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/70ae621c-78ad-40b2-bd93-4bc4664bc29c" />
+
+![image](images/ShellA.png)
+![image](images/ShellB.png)
+![image](images/ShellC.png)
+![image](images/ShellD.png)
+
 </p>
 
-The `<modExtensions>` element is actually added to 2 defs here, the mortar shell in item form and the mortar shell in projectile form, since both of them can produce gas.
-
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<!-- 1.5/Defs/ThingDefs_Misc/Items_Resource_Shell.xml -->
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
-    <!-- knockout gas shell -->
-
-    <!-- based on Shell_Smoke -->
+    <!-- Mostly copied from RimWorld's Shell_Smoke ThingDef -->
     <ThingDef ParentName="MakeableShellBase">
         <defName>NachoToast_Shell_KnockoutGas</defName>
         <label>knockout gas shell</label>
         <description>A shell that releases a cloud of knockout gas when detonated. Can be fired from mortars or installed as a trap. Explodes when damaged.</description>
         <descriptionHyperlinks>
-            <HediffDef>NachoToast_KnockoutGas</HediffDef>
+            <HediffDef>Anesthetic</HediffDef>
         </descriptionHyperlinks>
         <possessionCount>2</possessionCount>
         <graphicData>
-            <texPath>Things/Item/Resource/Shell/Shell_KnockoutGas</texPath>
+            <texPath>Things/Item/Resource/Shell/Shell_Smoke</texPath>
             <graphicClass>Graphic_StackCount</graphicClass>
         </graphicData>
         <comps>
             <li Class="CompProperties_Explosive">
-                <explosiveDamageType>Smoke</explosiveDamageType>
+                <explosiveDamageType>NachoToast_KnockoutGasSmoke</explosiveDamageType>
                 <explosiveRadius>11</explosiveRadius>
-                <postExplosionGasType>Unused</postExplosionGasType>
                 <wickTicks>30~60</wickTicks>
             </li>
         </comps>
@@ -213,25 +241,20 @@ The `<modExtensions>` element is actually added to 2 defs here, the mortar shell
             </researchPrerequisites>
             <displayPriority>130</displayPriority>
         </recipeMaker>
-        <modExtensions>
-            <li Class="SCGF.CustomGasExtension">
-                <gasDef>KnockoutGas</gasDef>
-            </li>
-        </modExtensions>
     </ThingDef>
 
-    <!-- based on Bullet_Shell_Smoke -->
+    <!-- Mostly copied from RimWorld's Bullet_Shell_Smoke ThingDef -->
     <ThingDef ParentName="BaseBullet">
         <defName>NachoToast_Bullet_Shell_KnockoutGas</defName>
         <label>knockout gas shell</label>
         <graphicData>
-            <texPath>Things/Projectile/ShellKnockoutGas</texPath>
+            <texPath>Things/Projectile/ShellSmoke</texPath>
             <graphicClass>Graphic_Single</graphicClass>
             <shaderType>TransparentPostLight</shaderType>
         </graphicData>
         <thingClass>Projectile_Explosive</thingClass>
         <projectile>
-            <damageDef>Smoke</damageDef>
+            <damageDef>NachoToast_KnockoutGasSmoke</damageDef>
             <speed>41</speed>
             <explosionRadius>7.2</explosionRadius>
             <flyOverhead>true</flyOverhead>
@@ -239,44 +262,33 @@ The `<modExtensions>` element is actually added to 2 defs here, the mortar shell
             <soundExplode>Explosion_Smoke</soundExplode>
             <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
             <soundAmbient>MortarRound_Ambient</soundAmbient>
-            <postExplosionGasType>Unused</postExplosionGasType>
         </projectile>
-        <modExtensions>
-            <li Class="SCGF.CustomGasExtension">
-                <gasDef>KnockoutGas</gasDef>
-            </li>
-        </modExtensions>
     </ThingDef>
-
 </Defs>
 ```
 
+
 ## 3. Launcher
 
-<p float="left">
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/dfd1fab4-c69d-4067-aff3-c566feb20ac5" />
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/680f617e-7908-4b3d-8b50-a0a967928663" />
-<img src="https://github.com/NachoToast/SimpleCustomGasFramework/assets/32235595/83b6b2f2-c5c6-46c1-aa6c-35f6bd78ad27" />
-</p>
+![image](images/Launcher.png)
 
-This is also where you would put grenades.
+> [!TIP]
+> This is also where you would put grenades.
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
+<!-- 1.5/Defs/ThingDefs_Misc/Weapons/RangedIndustrial.xml -->
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
-    <!-- knockout gas launcher -->
-
-    <!-- based on Gun_SmokeLauncher -->
+    <!-- Mostly copied from RimWorld's Gun_SmokeLauncher ThingDef -->
     <ThingDef ParentName="BaseHumanMakeableGun">
         <defName>NachoToast_Gun_KnockoutGasLauncher</defName>
         <label>knockout gas launcher</label>
         <description>A wide-barreled knockout gas shell launcher. The shell will upon impact release a cloud of knockout gas.</description>
         <descriptionHyperlinks>
-            <HediffDef>NachoToast_KnockoutGas</HediffDef>
+            <HediffDef>Anesthetic</HediffDef>
         </descriptionHyperlinks>
         <graphicData>
-            <texPath>Things/Item/Equipment/WeaponRanged/KnockoutGasLauncher</texPath>
+            <texPath>Things/Item/Equipment/WeaponRanged/SmokeLauncher</texPath>
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <soundInteract>Interact_Rifle</soundInteract>
@@ -306,19 +318,19 @@ This is also where you would put grenades.
         </recipeMaker>
         <verbs>
             <li>
-            <verbClass>Verb_Shoot</verbClass>
-            <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>NachoToast_Bullet_KnockoutGasLauncher</defaultProjectile>
-            <warmupTime>3.5</warmupTime>
-            <range>23.9</range>
-            <forcedMissRadius>1.9</forcedMissRadius>
-            <burstShotCount>1</burstShotCount>
-            <soundCast>Shot_IncendiaryLauncher</soundCast>
-            <soundCastTail>GunTail_Medium</soundCastTail>
-            <muzzleFlashScale>14</muzzleFlashScale>
-            <targetParams>
-                <canTargetLocations>true</canTargetLocations>
-            </targetParams>
+                <verbClass>Verb_Shoot</verbClass>
+                <hasStandardCommand>true</hasStandardCommand>
+                <defaultProjectile>NachoToast_Bullet_KnockoutGasLauncher</defaultProjectile>
+                <warmupTime>3.5</warmupTime>
+                <range>23.9</range>
+                <forcedMissRadius>1.9</forcedMissRadius>
+                <burstShotCount>1</burstShotCount>
+                <soundCast>Shot_IncendiaryLauncher</soundCast>
+                <soundCastTail>GunTail_Medium</soundCastTail>
+                <muzzleFlashScale>14</muzzleFlashScale>
+                <targetParams>
+                    <canTargetLocations>true</canTargetLocations>
+                </targetParams>
             </li>
         </verbs>
         <tools>
@@ -342,7 +354,7 @@ This is also where you would put grenades.
         </tools>
     </ThingDef>
 
-    <!-- based on Bullet_SmokeLauncher -->
+    <!-- Mostly copied from RimWorld's Bullet_SmokeLauncher ThingDef -->
     <ThingDef ParentName="BaseBullet">
         <defName>NachoToast_Bullet_KnockoutGasLauncher</defName>
         <label>knockout gas launcher shell</label>
@@ -355,22 +367,15 @@ This is also where you would put grenades.
         <thingClass>Projectile_Explosive</thingClass>
         <projectile>
             <speed>40</speed>
-            <damageDef>Smoke</damageDef>
+            <damageDef>NachoToast_KnockoutGasSmoke</damageDef>
             <!-- Use default damage from explosion def -->
             <explosionRadius>2.4</explosionRadius>
-            <postExplosionGasType>Unused</postExplosionGasType>
             <ai_IsIncendiary>true</ai_IsIncendiary>
             <arcHeightFactor>0.2</arcHeightFactor>
             <shadowSize>0.6</shadowSize>
             <screenShakeFactor>0.5</screenShakeFactor>
         </projectile>
-        <modExtensions>
-            <li Class="SCGF.CustomGasExtension">
-                <gasDef>KnockoutGas</gasDef>
-            </li>
-        </modExtensions>
     </ThingDef>
-
 </Defs>
 ```
 
@@ -378,3 +383,7 @@ This is also where you would put grenades.
 
 That's it, your gas should now work!
 
+
+# Feedback
+
+Did you find this guide easy to follow? Is there a mistake somewhere? Any feedback is appreciated.
