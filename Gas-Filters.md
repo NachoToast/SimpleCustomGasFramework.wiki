@@ -4,23 +4,11 @@ Filter to only pawns that are animals, no properties.
 
 Source: [Animals.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Filters/Animals.cs)
 
-## Full Example
-
-```xml
-<li Class="SCGF.Filters.Animals"/>
-```
-
 # Anomalies
 
 Filter to only pawns that are Anomaly entities, no properties.
 
 Source: [Anomalies.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Filters/Anomalies.cs)
-
-## Full Example
-
-```xml
-<li Class="SCGF.Filters.Anomalies"/>
-```
 
 # ApparelSets
 
