@@ -133,7 +133,7 @@ Multiplier for the severity increase if the hediff is at its final (last) stage.
 
 List of body parts to apply the hediff to.
 
-If none a specified, the whole body will be the target. If multiple are specified, a random non-missing one is chosen based on it's coverage.
+If none are specified, the whole body will be the target. If multiple are specified, a random non-missing one is chosen based on it's coverage.
 
 > Example
 > ```xml
