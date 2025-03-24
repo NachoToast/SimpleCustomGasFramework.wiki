@@ -30,3 +30,10 @@ A list of mods that use this framework, let me know if you want yours on here!
 - [Tear Gas](https://github.com/NachoToast/RimWorldTearGas)
 - [Gas Vents](https://github.com/NachoToast/RimWorldGasVents)
 - [Mustard Gas](https://github.com/NachoToast/RimWorldMustardGas)
+
+# Quick Links
+
+- [[Adding a GasDef|Adding-a-New-Gas]]
+- [[GasDef properties|GasDef-Properties]]
+- [[Patching apparel|Patching]]
+- [[GasBase|GasBase]]

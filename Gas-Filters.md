@@ -179,6 +179,9 @@ Source: [ProtectiveApparel.cs](https://github.com/NachoToast/SimpleCustomGasFram
 > [!TIP]
 > See the [[protective apparel wiki page|Protective-Apparel]] for more information on the different types of protective apparel.
 
+> [!IMPORTANT]
+> This is used by GasBase, so you might not need to define it yourself ([[learn more|GasBase]]).
+
 # Traits
 
 Filter to only pawns with certain TraitDefs.

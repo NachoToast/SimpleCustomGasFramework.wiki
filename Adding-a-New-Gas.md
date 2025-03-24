@@ -58,40 +58,9 @@ Now you can make any number of `SCGF.GasDef` defs, these will be detected by the
 The `ParentName="GasBase"` attribute means the gas inherits properties from the `GasBase` GasDef, like only applying to organic pawns and being stopped by gas masks.
 
 > [!TIP]
-> If you desire different mechanics (e.g. the gas applying to mechanoids instead of organic pawns), keep inheriting from `GasBase` and disable inheritance on relevant subnodes.
-> <details>
-> <summary>See Examples</summary>
-> 
-> ```xml
-> <!-- 1.5/Defs/GasDefs/BlahBlahBlah.xml -->
-> <?xml version="1.0" encoding="utf-8"?>
-> <Defs>
->     <!-- This gas only targets mechanoids. -->
->     <SCGF.GasDef ParentName="GasBase">
->         <!-- ... -->
->         <appliesTo Inherit="False">
->             <li Class="SCGF.Filters.Mechanoids" />
->         </appliesTo>
->         <!-- ... -->
->     </SCGF.GasDef>
-> 
->     <!-- This gas will apply even if the pawn is wearing a gas mask, but not if they're wearing a marine helmet. -->
->     <SCGF.GasDef ParentName="GasBase">
->         <!-- ... -->
->         <immunityWhen Inherit="False">
->             <li Class="SCGF.Filters.ProtectiveApparel">
->                 <types>
->                     <li>Head</li>
->                 </types>
->             </li>
->         </immunityWhen>
->         <!-- ... -->
->     </SCGF.GasDef>
-> </Defs>
-> ```
-> </details>
+> If you desire different mechanics (e.g. the gas applying to mechanoids instead of organic pawns), keep inheriting from `GasBase` and disable inheritance on relevant subnodes ([[learn more|GasBase]]).
 
-A full list of properties you can give your GasDef can be found on the [[GasDef Properties wiki page|[1.4]-GasDef-Properties]], I recommended at least having a brief look through them.
+A full list of properties you can give your GasDef can be found on the [[GasDef Properties wiki page|GasDef-Properties]], I recommended at least having a brief look through them.
 
 Now you can test that your custom gas is working simply by launching RimWorld, the debug log should include a message indicating how many custom gases it found.
 
@@ -132,7 +101,7 @@ The following 3 steps will spawn in your custom gas via explosions. In order for
 </Defs>
 ```
 
-The important parts here are `<explosionColorEdge>`, which should generally be the same as the GasDef colour with some added transparency (the 4th number, I find 13 to be a good value), and `<modExtensions>`, which tells the framework what custom gas type to use.
+The important parts here are `<explosionColorEdge>`, which should generally be the GasDef colour with some added transparency (the 4th number, I find 13 to be a good value), and `<modExtensions>`, which tells the framework what custom gas type to use.
 
 Now the DamageDef is setup, you can reference it in the steps below.
 
@@ -375,7 +344,3 @@ Now the DamageDef is setup, you can reference it in the steps below.
     </ThingDef>
 </Defs>
 ```
-
-# Done
-
-That's it, your gas should now work!
