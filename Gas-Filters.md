@@ -67,7 +67,7 @@ Source: [Genes.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/m
 <li Class="SCGF.Filters.Genes">
     <genes>
         <li>KindInstinct</li>
-        <li>Eyes_Red
+        <li>Eyes_Red</li>
     </genes>
 </li>
 ```
