@@ -96,7 +96,7 @@ Tear gas targets the eyes as well as the lungs, so it overrides the `<immunityWh
 </Defs>
 ```
 
-# Example 3 (Mechanoid Gas)
+## Example 3 (Mechanoid Gas)
 
 This gas only targets mechanoids, and since mechanoids can't wear apparel, it also overrides the `<immunityWhen>` node to remove the unnecessary checks.
 
@@ -104,7 +104,7 @@ This gas only targets mechanoids, and since mechanoids can't wear apparel, it al
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
     <SCGF.GasDef ParentName="GasBase">
-    
+
         <!-- ... -->
 
         <appliesTo Inherit="False">
