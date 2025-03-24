@@ -7,7 +7,7 @@ Below is the XML definition for GasBase ([see source](https://github.com/NachoTo
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
     <SCGF.GasDef Name="GasBase" Abstract="True">
-        <dissipationRate>4</dissipationRate>
+        <dissipationRate>3</dissipationRate>
         <diffuses>true</diffuses>
 
         <!-- Apply to organic pawns only. -->
