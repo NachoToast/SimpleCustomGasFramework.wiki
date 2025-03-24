@@ -29,9 +29,7 @@ Below is the XML definition for GasBase ([see source](https://github.com/NachoTo
 
 If you want to create a gas that overrides some of these rules, I recommend setting the `Inherit="False"` attribute on relevant subnodes instead of removing the `ParentName="GasBase"` attribute.
 
-## Example 1 (Mustard Gas)
-
-> From my [Mustard Gas](https://steamcommunity.com/sharedfiles/filedetails/?id=3001437744) mod.
+## Example 1 ([Mustard Gas](https://steamcommunity.com/sharedfiles/filedetails/?id=3001437744))
 
 Mustard gas targets the skin, not just the lungs. So while the GasDef still inherits from `GasBase`, it overrides the `<immunityWhen>` value to instead only consider a pawn immune if they are wearing full head and body protective apparel.
 
@@ -63,9 +61,7 @@ Mustard gas targets the skin, not just the lungs. So while the GasDef still inhe
 </Defs>
 ```
 
-## Example 2 (Tear Gas)
-
-> From my [Tear Gas](https://steamcommunity.com/sharedfiles/filedetails/?id=2999466026) mod.
+## Example 2 ([Tear Gas](https://steamcommunity.com/sharedfiles/filedetails/?id=2999466026))
 
 Tear gas targets the eyes as well as the lungs, so it overrides the `<immunityWhen>` value to only consider a pawn immune if they are wearing full face protective apparel.
 
