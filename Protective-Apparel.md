@@ -5,12 +5,12 @@ ProtectiveApparelDefs are special defs added by this framework, each one defines
 
 There are 4 total ProtectiveApparelDefs, each one denoting a different level of coverage: Mouth, Face, Head, and Body.
 
-The Mouth, Face, and Head ProtectiveApparelDefs also utilise XML inheritance, i.e. apparel that covers the head will also be considered as covering the face, and apparel that covers the face will also be considered as covering the mouth. The Body ProtectiveApparelDef is different, it denotes apparel that covers the whole body (ignoring the head). These groupings allow for easy defining of a gas that requires full-body protection by combining them with the `ProtectiveApparel` filter<!-- todo: link --> like so:
+The Mouth, Face, and Head ProtectiveApparelDefs also utilise XML inheritance, i.e. apparel that covers the head will also be considered as covering the face, and apparel that covers the face will also be considered as covering the mouth. The Body ProtectiveApparelDef is different, it denotes apparel that covers the whole body (ignoring the head). These groupings allow for easy defining of a gas that requires full-body protection by using them in the [[ProtectiveApparel filter|Gas-Filters#ProtectiveApparel]] like so:
 
 ```xml
 <SCGF.GasDef ParentName="GasBase">
     <!-- ... -->
-    <appliesTo Inherit="False">
+    <immunityWhen Inherit="False">
         <li Class="SCGF.Filters.ProtectiveApparel">
             <types>
                 <!-- A pawn must have protective apparel on their body AND head in order to be immune to this GasDef. -->
@@ -18,7 +18,7 @@ The Mouth, Face, and Head ProtectiveApparelDefs also utilise XML inheritance, i.
                 <li>Head</li>
             </types>
         </li>
-    </appliesTo>
+    </immunityWhen>
     <!-- ... -->
 </SCGF.GasDef>
 ```
@@ -29,6 +29,7 @@ Protective apparel that covers the mouth, such as hi-tech face masks. Use for ga
 
 ![image](images/ProtectiveApparelTypes/Mouth.png)
 
+<!-- TODO: GasBase article link -->
 > [!IMPORTANT]
 > This is the `<immunityWhen>` value of `GasBase`, so don't need to include it in your GasDef unless you aren't inheriting from `GasBase`
 
