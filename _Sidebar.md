@@ -10,7 +10,7 @@
 * [[DoToxicDamage|GasActions_DoToxicDamage]]
 * [[TakeDamage|GasActions_TakeDamage]]
 
-# [[Gas Filters|Gas-Filters]]
+# Gas Filters
 * [[Animals|GasFilters_Animals]]
 * [[Anomalies|GasFilters_Anomalies]]
 * [[ApparelSets|GasFilters_ApparelSets]]
