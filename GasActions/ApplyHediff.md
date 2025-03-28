@@ -1,5 +1,3 @@
-# ApplyHediff
-
 Gives a pawn a hediff, or increases the severity of an existing hediff.
 
 Source: [ApplyHediff.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Actions/ApplyHediff.cs)
