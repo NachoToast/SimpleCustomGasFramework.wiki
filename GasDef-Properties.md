@@ -181,7 +181,7 @@ Whether this gas can spread into adjacent cells when possible.
 ## appliesTo
 
 <table>
-<tr><td>Type</td><td>List&lt;[[GasFilter|Gas-Filters]]&gt;</td></tr>
+<tr><td>Type</td><td>List&lt;GasFilter|&gt;</td></tr>
 <tr><td>Default</td><td>Empty List</td></tr>
 <tr><td>Example</td><td>
 
@@ -202,12 +202,12 @@ Whether this gas can spread into adjacent cells when possible.
 </td></tr>
 </table>
 
-List of [[Gas Filters|Gas-Filters]] that determine which pawns this gas can affect. A pawn must pass **all** of the filters to be affected.
+List of Gas Filters that determine which pawns this gas can affect. A pawn must pass **all** of the filters to be affected.
 
 ## immunityWhen
 
 <table>
-<tr><td>Type</td><td>List&lt;[[GasFilter|Gas-Filters]]&gt;</td></tr>
+<tr><td>Type</td><td>List&lt;GasFilter&gt;</td></tr>
 <tr><td>Default</td><td>Empty List</td></tr>
 <tr><td>Example</td><td>
 
@@ -231,7 +231,7 @@ List of [[Gas Filters|Gas-Filters]] that determine which pawns this gas can affe
 </td></tr>
 </table>
 
-List of [[Gas Filters|Gas-Filters]] that filter pawns that the gas would otherwise apply to. If a pawn passes **any** of the filters they are counted as immune to the gas.
+List of Gas Filters that filter pawns that the gas would otherwise apply to. If a pawn passes **any** of the filters they are counted as immune to the gas.
 
 ## actions
 
