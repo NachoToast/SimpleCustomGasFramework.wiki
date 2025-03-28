@@ -1,5 +1,3 @@
-# LifeStages
-
 Filter to only pawns of a certain LifeStageDef.
 
 Source: [LifeStages.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Filters/LifeStages.cs)

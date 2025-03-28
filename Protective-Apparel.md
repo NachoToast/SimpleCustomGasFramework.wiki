@@ -7,7 +7,7 @@ There are 4 total ProtectiveApparelDefs, each one denoting a different level of 
 
 The Mouth, Face, and Head ProtectiveApparelDefs also utilise XML inheritance, i.e. apparel that covers the head will also be considered as covering the face, and apparel that covers the face will also be considered as covering the mouth. The Body ProtectiveApparelDef is different, it denotes apparel that covers the whole body (ignoring the head).
 
-These groupings allow for easy defining of a gas that requires full-body protection by using them in the [[ProtectiveApparel filter|GasFilters_ProtectiveApparel]] like so:
+These groupings allow for easy defining of a gas that requires full-body protection by using them in the [[ProtectiveApparel filter|ProtectiveApparel]] like so:
 
 ```xml
 <SCGF.GasDef ParentName="GasBase">

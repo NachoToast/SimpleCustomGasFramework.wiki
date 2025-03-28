@@ -1,5 +1,3 @@
-# Hediffs
-
 Filter to only pawns with certain HediffDefs.
 
 Source: [Hediffs.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Filters/Hediffs.cs)

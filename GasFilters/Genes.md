@@ -1,5 +1,3 @@
-# Genes
-
 Filter to only pawns with certain GeneDefs.
 
 Source: [Genes.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Filters/Genes.cs)

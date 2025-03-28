@@ -1,5 +1,3 @@
-# ApparelSets
-
 Filter to only pawns that are wearing **any** of the provided sets of apparel ThingDefs.
 
 Source: [ApparelSets.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Filters/ApparelSets.cs)

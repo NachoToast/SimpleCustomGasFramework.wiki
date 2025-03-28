@@ -1,5 +1,3 @@
-# ProtectiveApparel
-
 Filter to only pawns that are wearing protective apparel.
 
 Source: [ProtectiveApparel.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Filters/ProtectiveApparel.cs)

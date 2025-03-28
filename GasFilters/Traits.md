@@ -1,5 +1,3 @@
-# Traits
-
 Filter to only pawns with certain TraitDefs.
 
 Source: [Traits.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Filters/Traits.cs)
@@ -12,3 +10,4 @@ Source: [Traits.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/
         <li>Psychopath</li>
     </traits>
 </li>
+```
