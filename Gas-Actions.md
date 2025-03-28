@@ -170,7 +170,7 @@ Source: [DoToxicDamage.cs](https://github.com/NachoToast/SimpleCustomGasFramewor
 
 Applies a DamageDef to a pawn.
 
-Source: [TakeDamage.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Actions/TakeDamage.cs) ([V2.6](https://github.com/NachoToast/SimpleCustomGasFramework/releases/tag/v2.6))
+Source: [TakeDamage.cs](https://github.com/NachoToast/SimpleCustomGasFramework/blob/main/Source/SCGF1.5/Actions/TakeDamage.cs) <sup>([V2.6](https://github.com/NachoToast/SimpleCustomGasFramework/releases/tag/v2.6))</sup>
 
 ## Full Example
 
