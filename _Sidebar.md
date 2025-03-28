@@ -1,4 +1,5 @@
-- [[Home|Home]]
+- # [[Home|Home]]
+    - [[FAQ|Home#FAQ]]
 - [[Adding a New Gas|Adding-a-New-Gas]]
 - [[GasDef Properties|GasDef-Properties]]
 - [[Gas Actions|Gas-Actions]]
