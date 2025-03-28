@@ -8,9 +8,9 @@
 * [[Protective Apparel|Protective-Apparel]]
 
 # Gas Actions
-* [[ApplyHediff|GasActions_ApplyHediff]]
-* [[DoToxicDamage|GasActions_DoToxicDamage]]
-* [[TakeDamage|GasActions_TakeDamage]]
+* [[ApplyHediff|ApplyHediff]]
+* [[DoToxicDamage|DoToxicDamage]]
+* [[TakeDamage|TakeDamage]]
 
 # Gas Filters
 * [[Animals|GasFilters_Animals]]
