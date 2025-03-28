@@ -6,7 +6,14 @@ Gases added using this framework behave identically to the vanilla gases, includ
 
 You can easily configure gases to apply hediffs to pawns, and customise which apparels, genes, traits, and many other things can make pawns immune to them.
 
-See the [[adding a new gas page|Adding-a-New-Gas]] to get started!
+To get started, select the link that best matches what you want to do:
+
+- I want to make my own custom gas, and...
+  - [[Have little to no previous experience with XML.|Adding-a-New-Gas]]
+  - [[Know what I'm doing, just give me the def fields.||GasDef-Properties]]
+- [[I want to patch some apparel to give immunity to a gas.|Patching]]
+
+See the [[adding a new gas page|Adding-a-New-Gas]] to get started, or jump 
 
 # FAQ
 
@@ -30,10 +37,3 @@ A list of mods that use this framework, let me know if you want yours on here!
 - [Tear Gas](https://github.com/NachoToast/RimWorldTearGas)
 - [Gas Vents](https://github.com/NachoToast/RimWorldGasVents)
 - [Mustard Gas](https://github.com/NachoToast/RimWorldMustardGas)
-
-# Quick Links
-
-- [[Adding a GasDef|Adding-a-New-Gas]]
-- [[GasDef properties|GasDef-Properties]]
-- [[Patching apparel|Patching]]
-- [[GasBase|GasBase]]
