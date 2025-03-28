@@ -5,10 +5,10 @@
 * [[Patching|Patching]]
 * [[Protective Apparel|Protective-Apparel]]
 
-# [[Gas Actions|Gas-Actions]]
-* [[ApplyHediff|Gas-Actions#applyhediff]]
-* [[DoToxicDamage|Gas-Actions#dotoxicdamage]]
-* [[TakeDamage|Gas-Actions#takedamage]]
+# Gas Actions
+* [[ApplyHediff|GasActions_ApplyHediff]]
+* [[DoToxicDamage|GasActions_DoToxicDamage]]
+* [[TakeDamage|GasActions_TakeDamage]]
 
 # [[Gas Filters|Gas-Filters]]
 * [[Animals|Gas-Filters#animals]]

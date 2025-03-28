@@ -236,7 +236,7 @@ List of [[Gas Filters|Gas-Filters]] that filter pawns that the gas would otherwi
 ## actions
 
 <table>
-<tr><td>Type</td><td>List&lt;[[GasAction|Gas-Actions]]&gt;</td></tr>
+<tr><td>Type</td><td>List&lt;GasAction&gt;</td></tr>
 <tr><td>Default</td><td>Empty List</td></tr>
 <tr><td>Example</td><td>
 
@@ -254,12 +254,12 @@ List of [[Gas Filters|Gas-Filters]] that filter pawns that the gas would otherwi
 </td></tr>
 </table>
 
-List of [[Gas Actions|Gas-Actions]] that run for every pawn that is affected by this gas and **not considered** immune.
+List of Gas Actions that run for every pawn that is affected by this gas and **not considered** immune.
 
 ## immuneActions
 
 <table>
-<tr><td>Type</td><td>List&lt;[[GasAction|Gas-Actions]]&gt;</td></tr>
+<tr><td>Type</td><td>List&lt;GasAction&gt;</td></tr>
 <tr><td>Default</td><td>Empty List</td></tr>
 <tr><td>Example</td><td>
 
@@ -274,7 +274,7 @@ List of [[Gas Actions|Gas-Actions]] that run for every pawn that is affected by 
 </td></tr>
 </table>
 
-List of [[Gas Actions|Gas-Actions]] that run for every pawn that is affected by this gas and **considered** immune.
+List of Gas Actions that run for every pawn that is affected by this gas and **considered** immune.
 
 ## texPath
 
