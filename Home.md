@@ -10,7 +10,7 @@ To get started, select the link that best matches what you want to do:
 
 - I want to make my own custom gas, and...
   - [[Have little to no previous experience with XML.|Adding-a-New-Gas]]
-  - [[Know what I'm doing, just give me the def fields.||GasDef-Properties]]
+  - [[Know what I'm doing, just give me the def fields.|GasDef-Properties]]
 - [[I want to patch some apparel to give immunity to a gas.|Patching]]
 
 See the [[adding a new gas page|Adding-a-New-Gas]] to get started, or jump 
