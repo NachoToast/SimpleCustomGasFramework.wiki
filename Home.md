@@ -13,8 +13,6 @@ To get started, select the link that best matches what you want to do:
   - [[Know what I'm doing, just give me the def fields.|GasDef-Properties]]
 - [[I want to patch some apparel to give immunity to a gas.|Patching]]
 
-See the [[adding a new gas page|Adding-a-New-Gas]] to get started, or jump 
-
 # FAQ
 
 Can this be added/removed from existing saves?
